@@ -1,6 +1,6 @@
 # AiYDS — Yapay Zeka YDS Hocası 🎓
 
-Ekranında duran, sesli konuşan, dudak senkronlu 3D avatar "Derya Hoca" ile YDS'ye hazırlık uygulaması.
+Ekranında duran, sesli konuşan, dudak senkronlu 3D avatar "Yedis Hoca" ile YDS'ye hazırlık uygulaması.
 
 ## Özellikler
 
