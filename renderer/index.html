@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <title>AiYDS Hoca</title>
+  <link rel="stylesheet" href="style.css" />
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "../node_modules/three/build/three.module.js",
+      "three/addons/": "../node_modules/three/examples/jsm/",
+      "@pixiv/three-vrm": "../node_modules/@pixiv/three-vrm/lib/three-vrm.module.js"
+    }
+  }
+  </script>
+</head>
+<body>
+  <div id="app">
+    <div id="stage">
+      <canvas id="avatar-canvas"></canvas>
+      <div id="hoca-badge">
+        <span id="hoca-name">Hoca</span>
+        <span id="hoca-status">yükleniyor...</span>
+      </div>
+      <div id="stage-warn" class="hidden"></div>
+    </div>
+
+    <div id="panel">
+      <div id="tabs">
+        <button class="tab-btn active" data-view="program">📅 Program</button>
+        <button class="tab-btn" data-view="chat">💬 Sohbet</button>
+      </div>
+
+      <!-- Program gorunumu -->
+      <div id="view-program" class="view">
+        <div id="dashboard"></div>
+      </div>
+
+      <!-- Sohbet gorunumu -->
+      <div id="view-chat" class="view hidden">
+        <div id="chat"></div>
+        <div id="composer">
+          <textarea id="input" rows="2" placeholder="Hocana bir şey sor... (Enter ile gönder)"></textarea>
+          <button id="send">Gönder</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Seviye tespit sinavi (tam ekran katman) -->
+  <div id="test-overlay" class="hidden">
+    <div id="test-box"></div>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

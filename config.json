@@ -1,0 +1,7 @@
+{
+  "avatarUrl": "https://raw.githubusercontent.com/met4citizen/TalkingHead/main/avatars/brunette.glb",
+  "hocaAdi": "Derya Hoca",
+  "voiceId": "21m00Tcm4TlvDq8ikWAM",
+  "elevenModel": "eleven_multilingual_v2",
+  "geminiModel": "gemini-flash-latest"
+}

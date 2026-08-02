@@ -1,0 +1,665 @@
+// AiYDS Hoca: seviye testi -> 60 gunluk kisisel program -> ders/pratik/kelime + ilerleme takibi
+import { Avatar } from './avatar.js';
+import { TOPICS, GRAMMAR_ORDER, PLACEMENT_QUESTIONS, buildPlan } from './data.js';
+
+const chatEl = document.getElementById('chat');
+const inputEl = document.getElementById('input');
+const sendBtn = document.getElementById('send');
+const statusEl = document.getElementById('hoca-status');
+const nameEl = document.getElementById('hoca-name');
+const warnEl = document.getElementById('stage-warn');
+const dashEl = document.getElementById('dashboard');
+const testOverlay = document.getElementById('test-overlay');
+const testBox = document.getElementById('test-box');
+
+let config = null;
+let profile = null;
+let history = [];
+let busy = false;
+const sessionQuestions = []; // ayni oturumda soru tekrarini onlemek icin
+const avatar = new Avatar(document.getElementById('avatar-canvas'));
+
+const LETTERS = ['A', 'B', 'C', 'D', 'E'];
+
+// ---------- genel yardimcilar ----------
+
+function addMsg(cls, text) {
+  const div = document.createElement('div');
+  div.className = 'msg ' + cls;
+  div.textContent = text;
+  chatEl.appendChild(div);
+  chatEl.scrollTop = chatEl.scrollHeight;
+  return div;
+}
+
+function setStatus(text, speaking = false) {
+  statusEl.textContent = text;
+  statusEl.classList.toggle('speaking', speaking);
+}
+
+function showWarn(text) {
+  warnEl.textContent = text;
+  warnEl.classList.remove('hidden');
+}
+
+function switchView(name) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.view === name));
+  document.getElementById('view-program').classList.toggle('hidden', name !== 'program');
+  document.getElementById('view-chat').classList.toggle('hidden', name !== 'chat');
+}
+
+async function saveProfile() {
+  await window.api.saveProfile(profile);
+}
+
+function cleanForTTS(text) {
+  return text
+    .replace(/```[\s\S]*?```/g, ' ')
+    .replace(/[*_#>`~|]/g, '')
+    .replace(/\bYDS\b/gi, 'Ye De Se') // kisaltma Ingilizce harflerle okunmasin
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function splitSentences(text) {
+  const parts = text.split(/(?<=[.!?…:])\s+/).filter(s => s.trim());
+  const chunks = [];
+  let cur = '';
+  for (const p of parts) {
+    cur = cur ? cur + ' ' + p : p;
+    if (cur.length > 120) { chunks.push(cur); cur = ''; }
+  }
+  if (cur) chunks.push(cur);
+  return chunks;
+}
+
+// ---------- ses ----------
+
+function playChunk(ttsResult) {
+  return new Promise(resolve => {
+    const audio = new Audio('data:audio/mpeg;base64,' + ttsResult.audioBase64);
+    const done = () => { avatar.stopSpeech(); resolve(); };
+    audio.onended = done;
+    audio.onerror = () => {
+      console.error('Ses calma hatasi:', audio.error);
+      addMsg('system', 'Ses çalınamadı: ' + (audio.error?.message || 'bilinmeyen hata'));
+      done();
+    };
+    avatar.startSpeech(() => audio.currentTime, ttsResult.alignment);
+    audio.play().catch(err => {
+      console.error('Ses baslatma hatasi:', err);
+      addMsg('system', 'Ses başlatılamadı: ' + err.message);
+      done();
+    });
+  });
+}
+
+let ttsWarned = false;
+async function speak(text) {
+  const clean = cleanForTTS(text);
+  if (!clean) return;
+  const chunks = splitSentences(clean);
+
+  setStatus('konuşuyor...', true);
+  let nextPromise = window.api.tts(chunks[0]);
+  for (let i = 0; i < chunks.length; i++) {
+    const result = await nextPromise;
+    if (i + 1 < chunks.length) nextPromise = window.api.tts(chunks[i + 1]);
+    if (result.error) {
+      console.error('TTS hatasi:', result.error);
+      if (!ttsWarned) {
+        ttsWarned = true;
+        addMsg('system', result.error === 'no-key'
+          ? 'Ses için .env dosyasına ELEVENLABS_API_KEY eklemelisin.'
+          : result.error);
+      }
+      break;
+    }
+    await playChunk(result);
+  }
+  setStatus('hazır', false);
+}
+
+// ---------- Gemini sohbet ----------
+
+// visibleText: sohbete yazilacak metin (null = gizli gorev talimati, sohbete yazilmaz)
+async function askHoca(promptText, visibleText) {
+  if (visibleText) addMsg('user', visibleText);
+  history.push({ role: 'user', text: promptText });
+
+  const thinking = addMsg('thinking', 'Hoca düşünüyor...');
+  setStatus('düşünüyor...');
+
+  const res = await window.api.chat(history.slice(-16));
+  thinking.remove();
+
+  if (res.error) {
+    addMsg('system', res.error);
+    history.pop();
+    setStatus('hazır');
+    return null;
+  }
+  history.push({ role: 'model', text: res.text });
+  window.api.saveChat(history.slice(-80)); // kaldigi yerden devam icin kaydet
+  addMsg('hoca', res.text);
+  await speak(res.text);
+  return res.text;
+}
+
+async function send(text) {
+  if (busy || !text.trim()) return;
+  busy = true;
+  sendBtn.disabled = true;
+  inputEl.value = '';
+  await askHoca(text, text);
+  busy = false;
+  sendBtn.disabled = false;
+  inputEl.focus();
+}
+
+// ---------- seviye tespit sinavi ----------
+
+function startPlacementTest() {
+  testOverlay.classList.remove('hidden');
+  testBox.innerHTML = `
+    <h2>Hoş geldin! 👋</h2>
+    <p>Ben ${config.hocaAdi}. 60 gün sonra seni YDS'den <b>80+</b> alır hale getireceğim.</p>
+    <p>Önce seviyeni görmem lazım. Şimdi sana YDS formatında <b>18 soruluk</b> kısa bir seviye tespit testi yapacağım.
+    Bilmediğin soruda şıkkı tahmin etme, boş bırakmak yerine "Bilmiyorum" dersen zayıf konularını daha doğru tespit ederim.</p>
+    <p>Sonuca göre sana özel 60 günlük çalışma programını hazırlayacağım.</p>
+    <button class="primary-btn" id="start-test-btn">Teste Başla</button>`;
+  document.getElementById('start-test-btn').onclick = () => {
+    speak(`Hoş geldin! Ben ${config.hocaAdi}. Önce seviyeni görmek için sana kısa bir test yapacağım. Hazırsan başlayalım, heyecan yapma, bu sadece yol haritamızı çizmek için.`);
+    renderTestQuestion(0, []);
+  };
+}
+
+function renderTestQuestion(idx, answers) {
+  const q = PLACEMENT_QUESTIONS[idx];
+  testBox.innerHTML = `
+    <div class="q-count">Soru ${idx + 1} / ${PLACEMENT_QUESTIONS.length} — ${TOPICS[q.topicId].name}</div>
+    ${q.passage ? `<div class="passage">${q.passage}</div>` : ''}
+    <div class="q-text">${q.q}</div>
+    <div id="test-options"></div>`;
+  const optsEl = document.getElementById('test-options');
+  q.options.forEach((opt, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'option-btn';
+    btn.textContent = `${LETTERS[i]}) ${opt}`;
+    btn.onclick = () => next(i);
+    optsEl.appendChild(btn);
+  });
+  const skip = document.createElement('button');
+  skip.className = 'option-btn';
+  skip.style.opacity = '0.7';
+  skip.textContent = '🤷 Bilmiyorum';
+  skip.onclick = () => next(-1);
+  optsEl.appendChild(skip);
+
+  function next(answer) {
+    answers.push(answer);
+    if (idx + 1 < PLACEMENT_QUESTIONS.length) renderTestQuestion(idx + 1, answers);
+    else finishPlacementTest(answers);
+  }
+}
+
+async function finishPlacementTest(answers) {
+  // konu bazli puanlama
+  const byTopic = {};
+  let correctCount = 0;
+  PLACEMENT_QUESTIONS.forEach((q, i) => {
+    const t = byTopic[q.topicId] || (byTopic[q.topicId] = { correct: 0, total: 0 });
+    t.total++;
+    if (answers[i] === q.correct) { t.correct++; correctCount++; }
+  });
+  const topicScores = {};
+  for (const [tid, s] of Object.entries(byTopic)) topicScores[tid] = Math.round((s.correct / s.total) * 100);
+  const overall = Math.round((correctCount / PLACEMENT_QUESTIONS.length) * 100);
+
+  profile = {
+    createdAt: new Date().toISOString(),
+    placement: { answers, overall, topicScores },
+    plan: buildPlan(topicScores),
+    currentDay: 1,
+    completed: {},
+    topicStats: {},
+    vocabLearned: []
+  };
+  await saveProfile();
+
+  const weak = Object.entries(topicScores).sort((a, b) => a[1] - b[1]).slice(0, 3).map(([tid]) => TOPICS[tid].name);
+  const strong = Object.entries(topicScores).sort((a, b) => b[1] - a[1]).slice(0, 2).filter(([, s]) => s >= 60).map(([tid]) => TOPICS[tid].name);
+
+  testBox.innerHTML = `
+    <h2>Test Tamamlandı! 🎉</h2>
+    <p>Sonuç: <b>${correctCount} / ${PLACEMENT_QUESTIONS.length}</b> doğru (%${overall})</p>
+    <p>Zayıf konuların: <b>${weak.join(', ')}</b></p>
+    ${strong.length ? `<p>İyi olduğun konular: <b>${strong.join(', ')}</b></p>` : ''}
+    <p>Sana özel 60 günlük programını hazırladım. Zayıf konularına ekstra tekrar günleri koydum. Her gün: konu anlatımı + soru pratiği + 5 yeni kelime.</p>
+    <button class="primary-btn" id="close-test-btn">Programımı Gör</button>`;
+  document.getElementById('close-test-btn').onclick = () => {
+    testOverlay.classList.add('hidden');
+    renderDashboard();
+    switchView('program');
+  };
+
+  speak(`Testin bitti, sonucun yüzde ${overall}. ${weak.length ? 'En çok ' + weak[0] + ' konusunda zorlanmışsın, ama merak etme.' : ''} Sana özel altmış günlük programını hazırladım. Her gün konu anlatımı, soru pratiği ve beş yeni kelime var. Düzenli çalışırsan seksenin üzerine çıkarız. Hadi ilk günden başlayalım!`);
+}
+
+// ---------- dashboard ----------
+
+function taskState(day) {
+  return profile.completed[String(day)] || {};
+}
+
+function masteryOf(tid) {
+  const st = profile.topicStats[tid];
+  const placement = profile.placement.topicScores[tid];
+  if (st && st.total >= 3) return Math.round((st.correct / st.total) * 100);
+  if (placement !== undefined) return placement;
+  return null;
+}
+
+function renderDashboard() {
+  const dayIdx = profile.currentDay;
+  const today = profile.plan[dayIdx - 1];
+  const done = taskState(dayIdx);
+  const pct = Math.round(((dayIdx - 1) / 60) * 100);
+
+  const taskLabel = {
+    lesson: { label: '📘 Konu Anlatımı', sub: 'Hoca dersi tane tane, örneklerle anlatır' },
+    practice: { label: '✍️ Soru Pratiği', sub: '' },
+    vocab: { label: '🔤 Günün Kelimeleri', sub: 'Yeni YDS kelimeleri, örnek cümlelerle' }
+  };
+
+  let tasksHtml = '';
+  const tp = profile.taskProgress;
+  for (const task of today.tasks) {
+    const info = taskLabel[task.id];
+    const isDone = !!done[task.id];
+    const sub = task.id === 'practice' ? `${task.count} soru çöz` : info.sub;
+    const resuming = !isDone && tp && tp.day === dayIdx && tp.taskId === task.id;
+    const btnText = isDone ? '✔ Bitti'
+      : resuming ? (task.id === 'practice' ? `Devam (${tp.done}/${task.count})` : `Devam (${tp.part + 1}/3)`)
+      : 'Başla';
+    tasksHtml += `
+      <div class="task-card ${isDone ? 'done' : ''}">
+        <div class="task-label">${info.label}<small>${sub}</small></div>
+        <button class="task-btn ${isDone ? 'done-btn' : ''}" data-task="${task.id}" ${isDone ? 'disabled' : ''}>
+          ${btnText}
+        </button>
+      </div>`;
+  }
+
+  const allDone = today.tasks.every(task => done[task.id]);
+  const isLastDay = dayIdx >= 60;
+
+  // konu hakimiyet cubuklari
+  let masteryHtml = '';
+  const shown = [...GRAMMAR_ORDER, 'vocab', 'phrasal', 'sentence', 'translation', 'reading'];
+  for (const tid of shown) {
+    const m = masteryOf(tid);
+    if (m === null) continue;
+    const color = m >= 70 ? '#2b8a3e' : m >= 40 ? '#e8a33d' : '#b44646';
+    masteryHtml += `
+      <div class="mastery-row">
+        <span class="m-name">${TOPICS[tid].name}</span>
+        <div class="m-track"><div class="m-fill" style="width:${m}%;background:${color}"></div></div>
+        <span class="m-pct">%${m}</span>
+      </div>`;
+  }
+
+  dashEl.innerHTML = `
+    <div class="dash-header">
+      <h2>Gün ${dayIdx} / 60 — ${today.title}</h2>
+      <div class="sub">Hedef: YDS 80+ • Genel ilerleme %${pct}</div>
+      <div class="progress-track"><div class="progress-fill" style="width:${Math.max(pct, 2)}%"></div></div>
+    </div>
+    ${tasksHtml}
+    <button class="complete-day-btn" id="complete-day" ${allDone && !isLastDay ? '' : 'disabled'}>
+      ${isLastDay ? '🏁 Program tamamlandı!' : allDone ? 'Günü Tamamla → Gün ' + (dayIdx + 1) : 'Günü bitirmek için tüm görevleri tamamla'}
+    </button>
+    <div class="mastery-section">
+      <h3>Konu Hakimiyetin</h3>
+      ${masteryHtml || '<div class="sub" style="color:#7a83a8;font-size:13px">Soru çözdükçe burada konu bazlı gelişimin görünecek.</div>'}
+    </div>`;
+
+  dashEl.querySelectorAll('.task-btn:not([disabled])').forEach(btn => {
+    btn.onclick = () => runTask(btn.dataset.task, today);
+  });
+  const cd = document.getElementById('complete-day');
+  if (cd && !cd.disabled) {
+    cd.onclick = async () => {
+      profile.currentDay = Math.min(60, profile.currentDay + 1);
+      await saveProfile();
+      renderDashboard();
+      speak(`Bugünü de bitirdin, tebrikler! Yarın gün ${profile.currentDay} seni bekliyor. Düzenli devam, başarının anahtarı bu.`);
+    };
+  }
+}
+
+async function markTaskDone(taskId) {
+  const key = String(profile.currentDay);
+  if (!profile.completed[key]) profile.completed[key] = {};
+  profile.completed[key][taskId] = true;
+  await saveProfile();
+  renderDashboard();
+}
+
+function runTask(taskId, today) {
+  if (busy) return;
+  switchView('chat');
+  if (taskId === 'lesson') startLesson(today);
+  else if (taskId === 'practice') startPractice(today);
+  else if (taskId === 'vocab') startVocab(today);
+}
+
+// ---------- ders akisi (3 bolum) ----------
+
+const LESSON_PARTS = [
+  'Bölüm 1/3: Konunun mantığını ve temel kurallarını sıfırdan, tane tane anlat. En az 2 örnek cümleyi kararlaştırılan formatla işle: cümle, Türkçe anlamı, kelimelerin anlamları tek tek, gramer yapısı, gerekirse diğer zamanlarla/yapılarla karşılaştırma.',
+  'Bölüm 2/3: Konuyu derinleştir: alt kurallar, istisnalar ve yeni örnek cümleler. Her örneği yine aynı formatla işle (cümle, anlamı, kelimeler, yapı, karşılaştırma).',
+  'Bölüm 3/3: Bu konu YDS\'de nasıl sorulur? Tipik soru kalıpları, tuzaklar ve püf noktaları; bir örnek soru kalıbını formatla incele. Kısa bir özetle bitir ve öğrenciye şimdi pratik yapacağınızı söyle.'
+];
+
+async function startLesson(today) {
+  busy = true;
+  const topicName = today.topicId ? TOPICS[today.topicId].name : today.title;
+  const topicDesc = today.topicId ? TOPICS[today.topicId].desc : '';
+  const theme = today.theme ? ` Tema: ${today.theme}.` : '';
+
+  // yarim kalan ders varsa kaldigi bolumden devam et
+  const tp = profile.taskProgress;
+  let startPart = 0;
+  if (tp && tp.day === profile.currentDay && tp.taskId === 'lesson') startPart = tp.part;
+
+  addMsg('system', startPart > 0
+    ? `📘 Derse kaldığın yerden devam: ${topicName} (Bölüm ${startPart + 1}/3)`
+    : `📘 Ders başlıyor: ${topicName}`);
+
+  for (let part = startPart; part < LESSON_PARTS.length; part++) {
+    const prompt = `GÖREV - DERS ANLATIMI. Konu: ${topicName} (${topicDesc}).${theme} Öğrencinin bu konudaki seviyesi: %${masteryOf(today.topicId) ?? 50}. ${LESSON_PARTS[part]} Konuşma diliyle, madde işareti ve sembol kullanmadan anlat.`;
+    const res = await askHoca(prompt, null);
+    if (res === null) { busy = false; return; } // hata olduysa cik
+
+    profile.taskProgress = { day: profile.currentDay, taskId: 'lesson', part: part + 1 };
+    await saveProfile();
+
+    if (part < LESSON_PARTS.length - 1) {
+      await waitContinue(`Devam et → (${part + 2}/3)`);
+    }
+  }
+
+  busy = false;
+  delete profile.taskProgress;
+  await markTaskDone('lesson');
+  addMsg('system', '✅ Ders tamamlandı!');
+}
+
+function waitContinue(label) {
+  return new Promise(resolve => {
+    const btn = document.createElement('button');
+    btn.className = 'continue-btn';
+    btn.textContent = label;
+    btn.onclick = () => { btn.remove(); resolve(); };
+    chatEl.appendChild(btn);
+    chatEl.scrollTop = chatEl.scrollHeight;
+  });
+}
+
+// ---------- soru pratigi ----------
+
+const QUESTION_SCHEMA = {
+  type: 'object',
+  properties: {
+    passage: { type: 'string', description: 'Sadece paragraf sorusu ise kisa paragraf, degilse bos birak' },
+    question: { type: 'string' },
+    options: { type: 'array', items: { type: 'string' }, minItems: 5, maxItems: 5 },
+    correctIndex: { type: 'integer', minimum: 0, maximum: 4 },
+    explanation: { type: 'string', description: 'Turkce kisa cozum aciklamasi, 2-3 cumle' }
+  },
+  required: ['question', 'options', 'correctIndex', 'explanation']
+};
+
+function questionPrompt(topicId) {
+  const recent = sessionQuestions.slice(-8).map(q => `- ${q}`).join('\n');
+  const mixed = !topicId;
+  const topic = mixed ? 'YDS mufredatindan karisik (gramer, kelime veya okuma)' : `${TOPICS[topicId].name}: ${TOPICS[topicId].desc}`;
+  const level = topicId ? (masteryOf(topicId) ?? 50) : 50;
+  const diff = level >= 70 ? 'zor' : level >= 40 ? 'orta' : 'kolay-orta';
+  return `YDS formatinda OZGUN bir coktan secmeli Ingilizce sorusu uret. Konu: ${topic}. Zorluk: ${diff}. 5 secenek olsun, tek dogru cevap. Aciklamayi Turkce yaz. Soru metni Ingilizce olsun.${recent ? `\nSu sorulari tekrar etme:\n${recent}` : ''}`;
+}
+
+function renderQuestionCard(q, num, total) {
+  return new Promise(resolve => {
+    const card = document.createElement('div');
+    card.className = 'q-card';
+    card.innerHTML = `
+      <div class="q-title">Soru ${num}/${total}</div>
+      ${q.passage ? `<div class="passage">${q.passage}</div>` : ''}
+      <div class="q-text"></div>
+      <div class="q-opts"></div>`;
+    card.querySelector('.q-text').textContent = q.question;
+    const optsEl = card.querySelector('.q-opts');
+    q.options.forEach((opt, i) => {
+      const btn = document.createElement('button');
+      btn.className = 'option-btn';
+      btn.textContent = `${LETTERS[i]}) ${opt}`;
+      btn.onclick = () => {
+        optsEl.querySelectorAll('button').forEach(b => b.disabled = true);
+        optsEl.children[q.correctIndex].classList.add('correct');
+        if (i !== q.correctIndex) btn.classList.add('wrong');
+        resolve(i); // secilen sik
+      };
+      optsEl.appendChild(btn);
+    });
+    chatEl.appendChild(card);
+    chatEl.scrollTop = chatEl.scrollHeight;
+  });
+}
+
+async function startPractice(today) {
+  busy = true;
+  const task = today.tasks.find(x => x.id === 'practice');
+  const total = task.count;
+  const topicId = today.topicId;
+  const label = topicId ? TOPICS[topicId].name : 'Karışık YDS';
+
+  // yarim kalan pratik varsa kaldigi sorudan devam et
+  const tp = profile.taskProgress;
+  let startFrom = 0;
+  let correct = 0;
+  if (tp && tp.day === profile.currentDay && tp.taskId === 'practice') {
+    startFrom = tp.done;
+    correct = tp.correct;
+  }
+
+  addMsg('system', startFrom > 0
+    ? `✍️ Pratiğe kaldığın yerden devam: ${label} (Soru ${startFrom + 1}/${total})`
+    : `✍️ Soru pratiği başlıyor: ${label} (${total} soru)`);
+
+  for (let i = startFrom; i < total; i++) {
+    setStatus('soru hazırlanıyor...');
+    const res = await window.api.genJson(questionPrompt(topicId), QUESTION_SCHEMA);
+    if (res.error) { addMsg('system', res.error); busy = false; setStatus('hazır'); return; }
+    const q = res.data;
+    sessionQuestions.push(q.question);
+    setStatus('hazır');
+
+    const myAnswer = await renderQuestionCard(q, i + 1, total);
+    const isCorrect = myAnswer === q.correctIndex;
+
+    // istatistik guncelle (karisik deneme sorulari konu istatistigine yazilmaz)
+    if (topicId) {
+      const st = profile.topicStats[topicId] || (profile.topicStats[topicId] = { correct: 0, total: 0 });
+      st.total++;
+      if (isCorrect) st.correct++;
+    }
+    if (isCorrect) correct++;
+    profile.taskProgress = { day: profile.currentDay, taskId: 'practice', done: i + 1, correct };
+    await saveProfile();
+
+    if (isCorrect) {
+      const fb = ['Doğru, aferin!', 'Evet, çok güzel!', 'Harika, doğru cevap!'][i % 3];
+      addMsg('hoca', fb);
+      await speak(fb);
+    } else {
+      // yanlis cevap: kararlastirilan formatla detayli anlatim
+      const optsText = q.options.map((o, oi) => `${LETTERS[oi]}) ${o}`).join(' ');
+      await askHoca(
+        `GÖREV - YANLIŞ SORU ANLATIMI. Öğrenci şu YDS sorusunu yanlış yaptı.` +
+        (q.passage ? ` Paragraf: ${q.passage}` : '') +
+        ` Soru: ${q.question} Şıklar: ${optsText} Doğru cevap: ${LETTERS[q.correctIndex]}. Öğrencinin cevabı: ${LETTERS[myAnswer]}.` +
+        ` Önce doğru cevabın hangi şık olduğunu söyle, sonra doğru cevaplı tam cümleyi kararlaştırılan formatla anlat: cümle, Türkçe anlamı, önemli kelimelerin anlamları tek tek, ilgili gramer yapısı/zamanı, öğrencinin işaretlediği şıkkın neden yanlış olduğu. Kısa ve net ol. İpucu olarak çözüm: ${q.explanation}`,
+        null
+      );
+    }
+  }
+
+  const pct = Math.round((correct / total) * 100);
+  busy = false;
+  delete profile.taskProgress;
+  await markTaskDone('practice');
+  addMsg('system', `✅ Pratik bitti: ${correct}/${total} doğru (%${pct})`);
+  const closing = pct >= 70
+    ? `Pratik bitti, ${total} soruda ${correct} doğru yaptın. Gayet iyi gidiyorsun!`
+    : `Pratik bitti, ${total} soruda ${correct} doğru. Bu konuyu biraz daha çalışacağız, önemli değil, yanlışlar öğrenmenin parçası.`;
+  await speak(closing);
+  renderDashboard();
+}
+
+// ---------- gunun kelimeleri ----------
+
+const VOCAB_SCHEMA = {
+  type: 'object',
+  properties: {
+    words: {
+      type: 'array', minItems: 5, maxItems: 5,
+      items: {
+        type: 'object',
+        properties: {
+          word: { type: 'string' },
+          meaning: { type: 'string', description: 'Turkce anlami' },
+          example: { type: 'string', description: 'Ingilizce ornek cumle' },
+          exampleTr: { type: 'string', description: 'Ornek cumlenin Turkcesi' }
+        },
+        required: ['word', 'meaning', 'example', 'exampleTr']
+      }
+    }
+  },
+  required: ['words']
+};
+
+async function startVocab(today) {
+  busy = true;
+  addMsg('system', '🔤 Günün kelimeleri hazırlanıyor...');
+  setStatus('kelimeler hazırlanıyor...');
+
+  const learned = profile.vocabLearned.slice(-120).join(', ');
+  const theme = today.theme ? ` Tema: ${today.theme}.` : '';
+  const prompt = `YDS'de sik cikan, akademik metinlerde gecen 5 yeni Ingilizce kelime sec.${theme} Her biri icin Turkce anlam, Ingilizce ornek cumle ve Turkcesini ver.${learned ? ` Su kelimeleri SECME (daha once ogretildi): ${learned}` : ''}`;
+  const res = await window.api.genJson(prompt, VOCAB_SCHEMA);
+  setStatus('hazır');
+  if (res.error) { addMsg('system', res.error); busy = false; return; }
+
+  const words = res.data.words;
+  const card = document.createElement('div');
+  card.className = 'vocab-card';
+  card.innerHTML = words.map(w => `
+    <div class="v-item">
+      <span class="v-word">${w.word}</span> — ${w.meaning}<br>
+      "${w.example}"<em>${w.exampleTr}</em>
+    </div>`).join('');
+  chatEl.appendChild(card);
+  chatEl.scrollTop = chatEl.scrollHeight;
+
+  profile.vocabLearned.push(...words.map(w => w.word));
+  await saveProfile();
+
+  const speech = 'Bugünün kelimelerine bakalım. ' + words.map(w =>
+    `${w.word}: ${w.meaning}. Örnek: ${w.example}. Yani, ${w.exampleTr}.`).join(' ');
+  await speak(speech);
+
+  busy = false;
+  await markTaskDone('vocab');
+  addMsg('system', '✅ Kelimeler tamamlandı!');
+}
+
+// ---------- baslangic ----------
+
+async function init() {
+  config = await window.api.getConfig();
+  nameEl.textContent = config.hocaAdi;
+  setStatus('avatar yükleniyor...');
+
+  const warnings = [];
+  if (!config.hasGeminiKey) warnings.push('GEMINI_API_KEY eksik — .env dosyasına ekle.');
+  if (!config.hasElevenKey) warnings.push('ELEVENLABS_API_KEY eksik — hoca sessiz çalışacak.');
+  if (warnings.length) showWarn(warnings.join(' '));
+
+  profile = await window.api.getProfile();
+  if (profile?.placement) {
+    // plan sablonu guncellenmis olabilir: plani yeniden kur, ilerlemeyi koru
+    profile.plan = buildPlan(profile.placement.topicScores);
+    await saveProfile();
+  }
+  if (profile) {
+    renderDashboard();
+    // onceki sohbeti geri yukle (gizli GÖREV talimatlari gosterilmez)
+    history = (await window.api.getChat()) || [];
+    for (const m of history.slice(-30)) {
+      if (m.role === 'user' && m.text.startsWith('GÖREV')) continue;
+      addMsg(m.role === 'user' ? 'user' : 'hoca', m.text);
+    }
+  }
+
+  try {
+    setStatus('avatar indiriliyor...');
+    const avatarFileUrl = await window.api.getAvatar();
+    setStatus('avatar yükleniyor...');
+    await avatar.load(avatarFileUrl);
+    setStatus('hazır');
+  } catch (err) {
+    console.error('Avatar yukleme hatasi:', err);
+    setStatus('avatar yüklenemedi');
+    showWarn('Avatar yüklenemedi (ilk açılışta internet gerekli): ' + err.message);
+  }
+
+  if (!profile) {
+    startPlacementTest();
+    return;
+  }
+
+  // kaldigi yerden karsilama
+  const today = profile.plan[profile.currentDay - 1];
+  const done = taskState(profile.currentDay);
+  const remaining = today.tasks.filter(x => !done[x.id]).length;
+  const tp = profile.taskProgress;
+  let greet;
+  if (remaining === 0) {
+    greet = profile.currentDay >= 60
+      ? 'Tekrar hoş geldin! Altmış günlük programı tamamladın, artık tekrar ve deneme modundayız.'
+      : `Tekrar hoş geldin! Gün ${profile.currentDay} görevlerinin hepsi bitmişti. Günü tamamlayıp yeni güne geçebiliriz.`;
+  } else if (tp && tp.day === profile.currentDay) {
+    greet = tp.taskId === 'practice'
+      ? `Tekrar hoş geldin! Gün ${profile.currentDay} programında ${today.title} çalışıyorduk. Soru pratiğinde ${tp.done} soru çözmüştün, kaldığın yerden devam edelim mi?`
+      : `Tekrar hoş geldin! Gün ${profile.currentDay} programında ${today.title} dersinin ortasındaydık. Kaldığımız bölümden devam edelim mi?`;
+  } else {
+    greet = `Tekrar hoş geldin! Gün ${profile.currentDay} programındayız: ${today.title}. Bugün ${remaining} görevin var, hazırsan başlayalım.`;
+  }
+  addMsg('hoca', greet);
+  await speak(greet);
+}
+
+sendBtn.addEventListener('click', () => send(inputEl.value));
+inputEl.addEventListener('keydown', e => {
+  if (e.key === 'Enter' && !e.shiftKey) {
+    e.preventDefault();
+    send(inputEl.value);
+  }
+});
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => switchView(btn.dataset.view));
+});
+
+init();

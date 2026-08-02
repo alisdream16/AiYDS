@@ -1,0 +1,374 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  background: #0f1220;
+  color: #e8eaf2;
+  height: 100vh;
+  overflow: hidden;
+}
+
+#app {
+  display: flex;
+  height: 100vh;
+}
+
+/* ---- Avatar sahnesi ---- */
+#stage {
+  flex: 1.1;
+  position: relative;
+  background: radial-gradient(ellipse at 50% 30%, #2a3060 0%, #171a2e 60%, #0f1220 100%);
+  min-width: 380px;
+}
+
+#avatar-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+#hoca-badge {
+  position: absolute;
+  left: 20px;
+  bottom: 20px;
+  background: rgba(15, 18, 32, 0.75);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 12px;
+  padding: 10px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+#hoca-name { font-weight: 600; font-size: 15px; }
+
+#hoca-status { font-size: 12px; color: #9aa3c7; }
+#hoca-status.speaking { color: #7ee787; }
+
+#stage-warn {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  right: 16px;
+  background: rgba(180, 70, 40, 0.85);
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.hidden { display: none !important; }
+
+/* ---- Sohbet paneli ---- */
+#panel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  border-left: 1px solid rgba(255,255,255,0.08);
+  background: #14172a;
+  min-width: 360px;
+}
+
+#tabs {
+  display: flex;
+  gap: 4px;
+  padding: 10px 12px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+.tab-btn {
+  background: transparent;
+  color: #9aa3c7;
+  border: none;
+  border-bottom: 2px solid transparent;
+  padding: 8px 16px 10px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.tab-btn.active { color: #e8eaf2; border-bottom-color: #4c6ef5; }
+
+.view {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+/* ---- Program / Dashboard ---- */
+#dashboard {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px;
+}
+
+.dash-header {
+  background: linear-gradient(135deg, #232a4d, #1b2140);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 14px;
+  padding: 16px;
+  margin-bottom: 14px;
+}
+.dash-header h2 { font-size: 17px; margin-bottom: 4px; }
+.dash-header .sub { color: #9aa3c7; font-size: 13px; }
+
+.progress-track {
+  background: #1c2140;
+  border-radius: 8px;
+  height: 10px;
+  margin-top: 10px;
+  overflow: hidden;
+}
+.progress-fill {
+  background: linear-gradient(90deg, #4c6ef5, #7ee787);
+  height: 100%;
+  border-radius: 8px;
+  transition: width 0.4s;
+}
+
+.task-card {
+  background: #1b2140;
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 12px;
+  padding: 13px 14px;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.task-card.done { opacity: 0.6; }
+.task-card .task-label { font-size: 14px; }
+.task-card .task-label small { display: block; color: #9aa3c7; font-size: 12px; margin-top: 2px; }
+
+.task-btn {
+  background: #3b5bdb;
+  color: white;
+  border: none;
+  border-radius: 9px;
+  padding: 8px 16px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.task-btn:hover { background: #4c6ef5; }
+.task-btn:disabled { background: #2a3050; color: #7a83a8; cursor: default; }
+.task-btn.done-btn { background: #2b8a3e; }
+
+.mastery-section h3 {
+  font-size: 14px;
+  color: #9aa3c7;
+  margin: 16px 0 8px;
+}
+.mastery-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 6px;
+  font-size: 12.5px;
+}
+.mastery-row .m-name { width: 165px; color: #cdd5f5; }
+.mastery-row .m-track { flex: 1; background: #1c2140; border-radius: 6px; height: 8px; overflow: hidden; }
+.mastery-row .m-fill { height: 100%; border-radius: 6px; }
+.mastery-row .m-pct { width: 38px; text-align: right; color: #9aa3c7; }
+
+.complete-day-btn {
+  width: 100%;
+  margin-top: 12px;
+  background: #2b8a3e;
+  color: white;
+  border: none;
+  border-radius: 12px;
+  padding: 13px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.complete-day-btn:disabled { background: #2a3050; color: #7a83a8; cursor: default; }
+
+/* ---- Seviye testi katmani ---- */
+#test-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 12, 24, 0.92);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 50;
+}
+
+#test-box {
+  width: min(640px, 92vw);
+  max-height: 88vh;
+  overflow-y: auto;
+  background: #171c33;
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 18px;
+  padding: 26px;
+}
+#test-box h2 { font-size: 20px; margin-bottom: 10px; }
+#test-box p { color: #b9c1e0; font-size: 14px; line-height: 1.6; margin-bottom: 10px; }
+#test-box .passage {
+  background: #1c2140;
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-size: 13.5px;
+  line-height: 1.6;
+  margin-bottom: 12px;
+  color: #dde3f8;
+}
+#test-box .q-text { font-size: 15px; line-height: 1.6; margin-bottom: 14px; color: #e8eaf2; }
+#test-box .q-count { color: #7a83a8; font-size: 12.5px; margin-bottom: 8px; }
+
+.option-btn {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: #1f2647;
+  color: #e8eaf2;
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 10px;
+  padding: 11px 14px;
+  font-size: 14px;
+  margin-bottom: 8px;
+  cursor: pointer;
+  transition: background 0.12s;
+}
+.option-btn:hover:not(:disabled) { background: #2a3157; }
+.option-btn:disabled { cursor: default; }
+.option-btn.correct { background: #14532d; border-color: #2b8a3e; }
+.option-btn.wrong { background: #5c1a1a; border-color: #b44646; }
+
+.primary-btn {
+  background: #3b5bdb;
+  color: white;
+  border: none;
+  border-radius: 11px;
+  padding: 12px 26px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.primary-btn:hover { background: #4c6ef5; }
+
+/* ---- Sohbet ici soru/kelime kartlari ---- */
+.q-card {
+  align-self: flex-start;
+  max-width: 92%;
+  background: #1b2140;
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 14px;
+  padding: 14px;
+}
+.q-card .q-title { font-size: 12.5px; color: #7a83a8; margin-bottom: 8px; }
+.q-card .q-text { font-size: 14px; line-height: 1.6; margin-bottom: 12px; white-space: pre-wrap; }
+
+.vocab-card {
+  align-self: flex-start;
+  max-width: 92%;
+  background: #1b2140;
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 14px;
+  padding: 14px;
+  font-size: 14px;
+}
+.vocab-card .v-word { font-weight: 700; color: #8fb3ff; }
+.vocab-card .v-item { margin-bottom: 10px; line-height: 1.55; }
+.vocab-card .v-item em { color: #9aa3c7; font-style: italic; display: block; font-size: 13px; }
+
+.continue-btn {
+  align-self: flex-start;
+  background: #3b5bdb;
+  color: white;
+  border: none;
+  border-radius: 20px;
+  padding: 9px 20px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.continue-btn:hover { background: #4c6ef5; }
+
+#chat {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.msg {
+  max-width: 85%;
+  padding: 10px 14px;
+  border-radius: 14px;
+  font-size: 14px;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+}
+
+.msg.user {
+  align-self: flex-end;
+  background: #3b5bdb;
+  border-bottom-right-radius: 4px;
+}
+
+.msg.hoca {
+  align-self: flex-start;
+  background: #232a4d;
+  border-bottom-left-radius: 4px;
+}
+
+.msg.system {
+  align-self: center;
+  background: rgba(180, 70, 40, 0.35);
+  border: 1px solid rgba(180, 70, 40, 0.6);
+  font-size: 13px;
+}
+
+.msg.thinking {
+  align-self: flex-start;
+  background: transparent;
+  color: #9aa3c7;
+  font-style: italic;
+}
+
+#composer {
+  display: flex;
+  gap: 8px;
+  padding: 12px;
+  border-top: 1px solid rgba(255,255,255,0.08);
+}
+
+#input {
+  flex: 1;
+  background: #1c2140;
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 10px;
+  color: #e8eaf2;
+  padding: 10px 12px;
+  font-size: 14px;
+  font-family: inherit;
+  resize: none;
+  outline: none;
+}
+#input:focus { border-color: #3b5bdb; }
+
+#send {
+  background: #3b5bdb;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  padding: 0 22px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+#send:hover { background: #4c6ef5; }
+#send:disabled { background: #2a3050; color: #7a83a8; cursor: default; }
+
+#chat::-webkit-scrollbar { width: 8px; }
+#chat::-webkit-scrollbar-thumb { background: #2a3050; border-radius: 4px; }
