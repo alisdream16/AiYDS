@@ -7,9 +7,9 @@
   <script type="importmap">
   {
     "imports": {
-      "three": "../node_modules/three/build/three.module.js",
-      "three/addons/": "../node_modules/three/examples/jsm/",
-      "@pixiv/three-vrm": "../node_modules/@pixiv/three-vrm/lib/three-vrm.module.js"
+      "three": "/vendor/three/build/three.module.js",
+      "three/addons/": "/vendor/three/examples/jsm/",
+      "@pixiv/three-vrm": "/vendor/three-vrm/lib/three-vrm.module.js"
     }
   }
   </script>
@@ -50,6 +50,17 @@
   <!-- Seviye tespit sinavi (tam ekran katman) -->
   <div id="test-overlay" class="hidden">
     <div id="test-box"></div>
+  </div>
+
+  <!-- Giris ekrani -->
+  <div id="login-overlay" class="hidden">
+    <div id="login-box">
+      <h2>🎓 AiYDS Hoca</h2>
+      <p>Sana verilen giriş kodunu yaz ve çalışmaya başla. Kaldığın her şey hesabında saklanır.</p>
+      <input id="login-code" type="text" placeholder="GİRİŞ KODU" autocomplete="off" maxlength="12" />
+      <div id="login-error" class="hidden"></div>
+      <button class="primary-btn" id="login-btn">Giriş Yap</button>
+    </div>
   </div>
 
   <script type="module" src="app.js"></script>

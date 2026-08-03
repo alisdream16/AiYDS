@@ -1,5 +1,6 @@
-// AiYDS Hoca: seviye testi -> 60 gunluk kisisel program -> ders/pratik/kelime + ilerleme takibi
+// AiYDS Hoca: giris kodu -> seviye testi -> 60 gunluk kisisel program -> ders/pratik/kelime + ilerleme takibi
 import { Avatar } from './avatar.js';
+import { api } from './api.js';
 import { TOPICS, GRAMMAR_ORDER, PLACEMENT_QUESTIONS, buildPlan } from './data.js';
 
 const chatEl = document.getElementById('chat');
@@ -49,7 +50,7 @@ function switchView(name) {
 }
 
 async function saveProfile() {
-  await window.api.saveProfile(profile);
+  await api.saveProfile(profile);
 }
 
 function cleanForTTS(text) {
@@ -101,10 +102,10 @@ async function speak(text) {
   const chunks = splitSentences(clean);
 
   setStatus('konuşuyor...', true);
-  let nextPromise = window.api.tts(chunks[0]);
+  let nextPromise = api.tts(chunks[0]);
   for (let i = 0; i < chunks.length; i++) {
     const result = await nextPromise;
-    if (i + 1 < chunks.length) nextPromise = window.api.tts(chunks[i + 1]);
+    if (i + 1 < chunks.length) nextPromise = api.tts(chunks[i + 1]);
     if (result.error) {
       console.error('TTS hatasi:', result.error);
       if (!ttsWarned) {
@@ -130,7 +131,7 @@ async function askHoca(promptText, visibleText) {
   const thinking = addMsg('thinking', 'Hoca düşünüyor...');
   setStatus('düşünüyor...');
 
-  const res = await window.api.chat(history.slice(-16));
+  const res = await api.chat(history.slice(-16));
   thinking.remove();
 
   if (res.error) {
@@ -140,7 +141,7 @@ async function askHoca(promptText, visibleText) {
     return null;
   }
   history.push({ role: 'model', text: res.text });
-  window.api.saveChat(history.slice(-80)); // kaldigi yerden devam icin kaydet
+  api.saveChat(history.slice(-80)); // kaldigi yerden devam icin kaydet
   addMsg('hoca', res.text);
   await speak(res.text);
   return res.text;
@@ -480,7 +481,7 @@ async function startPractice(today) {
 
   for (let i = startFrom; i < total; i++) {
     setStatus('soru hazırlanıyor...');
-    const res = await window.api.genJson(questionPrompt(topicId), QUESTION_SCHEMA);
+    const res = await api.genJson(questionPrompt(topicId), QUESTION_SCHEMA);
     if (res.error) { addMsg('system', res.error); busy = false; setStatus('hazır'); return; }
     const q = res.data;
     sessionQuestions.push(q.question);
@@ -558,7 +559,7 @@ async function startVocab(today) {
   const learned = profile.vocabLearned.slice(-120).join(', ');
   const theme = today.theme ? ` Tema: ${today.theme}.` : '';
   const prompt = `YDS'de sik cikan, akademik metinlerde gecen 5 yeni Ingilizce kelime sec.${theme} Her biri icin Turkce anlam, Ingilizce ornek cumle ve Turkcesini ver.${learned ? ` Su kelimeleri SECME (daha once ogretildi): ${learned}` : ''}`;
-  const res = await window.api.genJson(prompt, VOCAB_SCHEMA);
+  const res = await api.genJson(prompt, VOCAB_SCHEMA);
   setStatus('hazır');
   if (res.error) { addMsg('system', res.error); busy = false; return; }
 
@@ -588,7 +589,7 @@ async function startVocab(today) {
 // ---------- baslangic ----------
 
 async function init() {
-  config = await window.api.getConfig();
+  config = await api.getConfig();
   nameEl.textContent = config.hocaAdi;
   setStatus('avatar yükleniyor...');
 
@@ -597,7 +598,7 @@ async function init() {
   if (!config.hasElevenKey) warnings.push('ELEVENLABS_API_KEY eksik — hoca sessiz çalışacak.');
   if (warnings.length) showWarn(warnings.join(' '));
 
-  profile = await window.api.getProfile();
+  profile = await api.getProfile();
   if (profile?.placement) {
     // plan sablonu guncellenmis olabilir: plani yeniden kur, ilerlemeyi koru
     profile.plan = buildPlan(profile.placement.topicScores);
@@ -606,7 +607,7 @@ async function init() {
   if (profile) {
     renderDashboard();
     // onceki sohbeti geri yukle (gizli GÖREV talimatlari gosterilmez)
-    history = (await window.api.getChat()) || [];
+    history = (await api.getChat()) || [];
     for (const m of history.slice(-30)) {
       if (m.role === 'user' && m.text.startsWith('GÖREV')) continue;
       addMsg(m.role === 'user' ? 'user' : 'hoca', m.text);
@@ -614,10 +615,8 @@ async function init() {
   }
 
   try {
-    setStatus('avatar indiriliyor...');
-    const avatarFileUrl = await window.api.getAvatar();
     setStatus('avatar yükleniyor...');
-    await avatar.load(avatarFileUrl);
+    await avatar.load(config.avatarUrl);
     setStatus('hazır');
   } catch (err) {
     console.error('Avatar yukleme hatasi:', err);
@@ -662,4 +661,32 @@ document.querySelectorAll('.tab-btn').forEach(btn => {
   btn.addEventListener('click', () => switchView(btn.dataset.view));
 });
 
-init();
+// ---------- giris kapisi ----------
+
+function showLogin() {
+  const overlay = document.getElementById('login-overlay');
+  const codeInput = document.getElementById('login-code');
+  const errEl = document.getElementById('login-error');
+  overlay.classList.remove('hidden');
+
+  async function tryLogin() {
+    const code = codeInput.value.trim();
+    if (!code) return;
+    errEl.classList.add('hidden');
+    const r = await api.login(code);
+    if (r.ok) {
+      overlay.classList.add('hidden');
+      init();
+    } else {
+      errEl.textContent = r.error;
+      errEl.classList.remove('hidden');
+    }
+  }
+
+  document.getElementById('login-btn').onclick = tryLogin;
+  codeInput.onkeydown = e => { if (e.key === 'Enter') tryLogin(); };
+  codeInput.focus();
+}
+
+if (api.hasCode()) init();
+else showLogin();

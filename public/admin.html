@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <title>AiYDS Admin</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Segoe UI', system-ui, sans-serif; background: #0f1220; color: #e8eaf2; min-height: 100vh; padding: 30px; }
+    .wrap { max-width: 760px; margin: 0 auto; }
+    h1 { font-size: 22px; margin-bottom: 16px; }
+    .card { background: #171c33; border: 1px solid rgba(255,255,255,0.12); border-radius: 14px; padding: 20px; margin-bottom: 16px; }
+    input { background: #1c2140; border: 1px solid rgba(255,255,255,0.15); border-radius: 9px; color: #e8eaf2; padding: 10px 12px; font-size: 14px; outline: none; font-family: inherit; }
+    input:focus { border-color: #3b5bdb; }
+    button { background: #3b5bdb; color: white; border: none; border-radius: 9px; padding: 10px 18px; font-size: 14px; font-weight: 600; cursor: pointer; }
+    button:hover { background: #4c6ef5; }
+    button.danger { background: #8a2b2b; }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    th, td { text-align: left; padding: 9px 8px; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    th { color: #9aa3c7; font-weight: 600; }
+    .code { font-family: Consolas, monospace; font-size: 15px; color: #8fb3ff; letter-spacing: 1px; }
+    .muted { color: #7a83a8; }
+    #new-code-result { background: #14532d; border: 1px solid #2b8a3e; border-radius: 9px; padding: 12px; margin-top: 12px; display: none; }
+    #err { background: rgba(180,70,40,0.35); border: 1px solid rgba(180,70,40,0.6); border-radius: 9px; padding: 10px; margin-bottom: 14px; display: none; }
+    .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>🎓 AiYDS — Yönetim Paneli</h1>
+    <div id="err"></div>
+
+    <div class="card" id="login-card">
+      <div class="row">
+        <input id="admin-code" type="password" placeholder="Admin kodu" style="flex:1" />
+        <button onclick="loadUsers()">Giriş</button>
+      </div>
+    </div>
+
+    <div class="card" id="create-card" style="display:none">
+      <div class="row">
+        <input id="user-name" type="text" placeholder="Kullanıcı adı / not (isteğe bağlı)" style="flex:1" />
+        <button onclick="createUser()">+ Yeni Giriş Kodu Üret</button>
+      </div>
+      <div id="new-code-result"></div>
+    </div>
+
+    <div class="card" id="users-card" style="display:none">
+      <table>
+        <thead><tr><th>Kod</th><th>İsim</th><th>Gün</th><th>Test</th><th>Son Aktif</th><th></th></tr></thead>
+        <tbody id="users-body"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <script>
+    function adminCode() {
+      return document.getElementById('admin-code').value.trim() || localStorage.getItem('aiyds_admin') || '';
+    }
+    function showErr(msg) {
+      const e = document.getElementById('err');
+      e.textContent = msg; e.style.display = 'block';
+      setTimeout(() => e.style.display = 'none', 4000);
+    }
+    async function apiReq(method, url, body) {
+      const r = await fetch(url, {
+        method,
+        headers: { 'Content-Type': 'application/json', 'x-admin-code': adminCode() },
+        body: body ? JSON.stringify(body) : undefined
+      });
+      if (r.status === 401) { showErr('Geçersiz admin kodu.'); throw new Error('auth'); }
+      return r.json();
+    }
+    function fmt(iso) {
+      if (!iso) return '—';
+      const d = new Date(iso);
+      return d.toLocaleDateString('tr-TR') + ' ' + d.toLocaleTimeString('tr-TR', {hour:'2-digit',minute:'2-digit'});
+    }
+    async function loadUsers() {
+      const users = await apiReq('GET', '/api/admin/users');
+      localStorage.setItem('aiyds_admin', adminCode());
+      document.getElementById('login-card').style.display = 'none';
+      document.getElementById('create-card').style.display = 'block';
+      document.getElementById('users-card').style.display = 'block';
+      const body = document.getElementById('users-body');
+      body.innerHTML = '';
+      for (const u of users) {
+        const tr = document.createElement('tr');
+        tr.innerHTML = '<td class="code">' + u.code + '</td>' +
+          '<td>' + (u.name || '<span class="muted">—</span>') + '</td>' +
+          '<td>' + (u.currentDay ? u.currentDay + '/60' : '<span class="muted">test yok</span>') + '</td>' +
+          '<td>' + (u.placementScore !== null ? '%' + u.placementScore : '—') + '</td>' +
+          '<td class="muted">' + fmt(u.lastActive) + '</td>' +
+          '<td><button class="danger" onclick="delUser(\'' + u.code + '\')">Sil</button></td>';
+        body.appendChild(tr);
+      }
+    }
+    async function createUser() {
+      const name = document.getElementById('user-name').value.trim();
+      const r = await apiReq('POST', '/api/admin/users', { name });
+      const el = document.getElementById('new-code-result');
+      el.style.display = 'block';
+      el.innerHTML = 'Yeni giriş kodu: <b class="code">' + r.code + '</b>' + (name ? ' (' + name + ')' : '') + ' — bu kodu kullanıcıya ilet.';
+      document.getElementById('user-name').value = '';
+      loadUsers();
+    }
+    async function delUser(code) {
+      if (!confirm(code + ' kodunu ve TÜM ilerlemesini silmek istediğine emin misin?')) return;
+      await apiReq('DELETE', '/api/admin/users/' + code);
+      loadUsers();
+    }
+    if (localStorage.getItem('aiyds_admin')) loadUsers().catch(()=>{});
+  </script>
+</body>
+</html>

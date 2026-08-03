@@ -4,11 +4,13 @@
   "description": "YDS icin yapay zeka hoca - 3D avatar, ses ve konu anlatimi",
   "main": "main.js",
   "scripts": {
-    "start": "electron ."
+    "start": "node server/index.js",
+    "desktop": "electron ."
   },
   "dependencies": {
     "@pixiv/three-vrm": "^3.5.5",
     "dotenv": "^16.4.5",
+    "express": "^5.2.1",
     "three": "^0.170.0"
   },
   "devDependencies": {

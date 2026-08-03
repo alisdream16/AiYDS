@@ -291,6 +291,53 @@ body {
 }
 .continue-btn:hover { background: #4c6ef5; }
 
+/* ---- Giris ekrani ---- */
+#login-overlay {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 30%, #2a3060 0%, #171a2e 60%, #0f1220 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+
+#login-box {
+  width: min(400px, 90vw);
+  background: #171c33;
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 18px;
+  padding: 30px;
+  text-align: center;
+}
+#login-box h2 { font-size: 24px; margin-bottom: 10px; }
+#login-box p { color: #b9c1e0; font-size: 14px; line-height: 1.6; margin-bottom: 18px; }
+#login-box input {
+  width: 100%;
+  background: #1c2140;
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 11px;
+  color: #e8eaf2;
+  padding: 13px;
+  font-size: 18px;
+  text-align: center;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  outline: none;
+  margin-bottom: 12px;
+  font-family: inherit;
+}
+#login-box input:focus { border-color: #3b5bdb; }
+#login-box .primary-btn { width: 100%; }
+#login-error {
+  background: rgba(180, 70, 40, 0.35);
+  border: 1px solid rgba(180, 70, 40, 0.6);
+  border-radius: 9px;
+  padding: 9px;
+  font-size: 13px;
+  margin-bottom: 12px;
+}
+
 #chat {
   flex: 1;
   overflow-y: auto;

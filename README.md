@@ -21,6 +21,14 @@ Ekranında duran, sesli konuşan, dudak senkronlu 3D avatar "Yedis Hoca" ile YDS
 | Avatar | Three.js + GLB/VRM (morph target tabanlı viseme animasyonu) |
 | Uygulama | Electron |
 
+## Mimari
+
+Çok kullanıcılı web uygulaması: kullanıcılar **giriş koduyla** panele erişir; her kullanıcının seviyesi, planı, ilerlemesi ve sohbeti sunucuda ayrı saklanır — hangi cihazdan girerse girsin kaldığı yerden devam eder. API anahtarları yalnızca sunucudadır, tarayıcıya gitmez.
+
+- `server/` — Express API: giriş kodu doğrulama, kullanıcı verisi, Gemini/ElevenLabs vekili, admin uçları
+- `public/` — arayüz (Three.js avatar, program, sohbet, giriş ekranı)
+- `/admin.html` — yönetim paneli: giriş kodu üretme, kullanıcı listesi/silme (ADMIN_CODE ile)
+
 ## Kurulum
 
 ```bash
@@ -32,15 +40,22 @@ Kök dizinde `.env` dosyası oluştur (`.env.example`'ı kopyala):
 ```
 GEMINI_API_KEY=...      # https://aistudio.google.com/apikey
 ELEVENLABS_API_KEY=...  # https://elevenlabs.io -> API Keys
+ADMIN_CODE=...          # admin paneli icin gizli kod
 ```
 
 Çalıştır:
 
 ```bash
-npm start
+npm start        # web sunucusu (http://localhost:3000)
+npm run desktop  # masaustu penceresi (yerel sunucuyu acar)
 ```
 
-İlk açılışta avatar (~5 MB) otomatik indirilip önbelleğe alınır.
+## Railway'e Deploy
+
+1. Repoyu Railway'e bağla (`npm start` otomatik algılanır)
+2. Variables: `GEMINI_API_KEY`, `ELEVENLABS_API_KEY`, `ADMIN_CODE`
+3. Kullanıcı verilerinin deploy'lar arasında silinmemesi için bir **Volume** ekle (örn. `/data`) ve `DATA_DIR=/data` değişkenini tanımla
+4. `https://<domain>/admin.html` üzerinden giriş kodları üret, kullanıcılara dağıt
 
 ## Yapılandırma
 
