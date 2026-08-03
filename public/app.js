@@ -661,6 +661,56 @@ document.querySelectorAll('.tab-btn').forEach(btn => {
   btn.addEventListener('click', () => switchView(btn.dataset.view));
 });
 
+// ---------- sesli soru sorma (mikrofon) ----------
+
+const micBtn = document.getElementById('mic');
+let recorder = null;
+let recChunks = [];
+
+function blobToBase64(blob) {
+  return new Promise((resolve, reject) => {
+    const fr = new FileReader();
+    fr.onload = () => resolve(String(fr.result).split(',')[1]);
+    fr.onerror = reject;
+    fr.readAsDataURL(blob);
+  });
+}
+
+micBtn.addEventListener('click', async () => {
+  // kayit devam ediyorsa durdur
+  if (recorder && recorder.state === 'recording') {
+    recorder.stop();
+    return;
+  }
+  if (busy) return;
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    recChunks = [];
+    recorder = new MediaRecorder(stream);
+    recorder.ondataavailable = e => { if (e.data.size) recChunks.push(e.data); };
+    recorder.onstop = async () => {
+      stream.getTracks().forEach(t => t.stop());
+      micBtn.classList.remove('recording');
+      micBtn.textContent = '🎤';
+      setStatus('sesin yazıya dökülüyor...');
+      const blob = new Blob(recChunks, { type: recorder.mimeType || 'audio/webm' });
+      const b64 = await blobToBase64(blob);
+      const r = await api.stt(b64, blob.type);
+      setStatus('hazır');
+      if (r.error) { addMsg('system', r.error); return; }
+      if (r.text) send(r.text);
+      else addMsg('system', 'Sesini anlayamadım, tekrar dener misin?');
+    };
+    recorder.start();
+    micBtn.classList.add('recording');
+    micBtn.textContent = '⏹';
+    setStatus('dinliyorum... (bitince tekrar bas)');
+  } catch (err) {
+    console.error('Mikrofon hatasi:', err);
+    addMsg('system', 'Mikrofona erişilemedi: ' + err.message);
+  }
+});
+
 // ---------- giris kapisi ----------
 
 function showLogin() {

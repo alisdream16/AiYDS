@@ -404,6 +404,26 @@ body {
 }
 #input:focus { border-color: #3b5bdb; }
 
+#mic {
+  background: #232a4d;
+  color: white;
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 10px;
+  padding: 0 14px;
+  font-size: 17px;
+  cursor: pointer;
+}
+#mic:hover { background: #2f3866; }
+#mic.recording {
+  background: #b43a3a;
+  border-color: #e06666;
+  animation: mic-pulse 1.2s infinite;
+}
+@keyframes mic-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(224, 102, 102, 0.5); }
+  50% { box-shadow: 0 0 0 7px rgba(224, 102, 102, 0); }
+}
+
 #send {
   background: #3b5bdb;
   color: white;

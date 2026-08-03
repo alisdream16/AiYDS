@@ -35,7 +35,7 @@ Ornek cumle isledigin HER yerde su sirayla git:
 Bu formati ders anlatiminda, ornek verirken ve yanlis yapilan sorulari aciklarken daima kullan.`;
 
 const app = express();
-app.use(express.json({ limit: '2mb' }));
+app.use(express.json({ limit: '15mb' })); // ses kayitlari base64 gelir
 app.use(express.static(path.join(__dirname, '..', 'public')));
 // Uc kutuphaneler (tarayiciya servis edilir)
 app.use('/vendor/three', express.static(path.join(__dirname, '..', 'node_modules', 'three')));
@@ -162,6 +162,40 @@ app.post('/api/gen-json', auth, async (req, res) => {
     } catch {
       res.json({ error: 'Gemini gecersiz JSON dondu.' });
     }
+  } catch (err) {
+    res.json({ error: 'Gemini baglanti hatasi: ' + err.message });
+  }
+});
+
+// Ses -> yazi (mikrofon kaydini Gemini yaziya doker)
+app.post('/api/stt', auth, async (req, res) => {
+  if (!GEMINI_KEY) return res.json({ error: 'Sunucuda GEMINI_API_KEY tanımlı değil.' });
+  const { audioBase64, mime } = req.body || {};
+  if (!audioBase64) return res.json({ error: 'Ses verisi gelmedi.' });
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/${config.geminiModel}:generateContent?key=${GEMINI_KEY}`;
+  const body = {
+    contents: [{
+      role: 'user',
+      parts: [
+        { inline_data: { mime_type: mime || 'audio/webm', data: audioBase64 } },
+        { text: 'Bu ses kaydini oldugu gibi yaziya dok. Konusma Turkce ve Ingilizce karisik olabilir. SADECE soylenenlerin transkriptini yaz; hicbir aciklama, etiket veya noktalama disinda ekleme yapma. Ses anlasilamiyorsa bos dondur.' }
+      ]
+    }],
+    generationConfig: { temperature: 0, maxOutputTokens: 512 }
+  };
+  try {
+    const r = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body)
+    });
+    if (!r.ok) {
+      const errText = await r.text();
+      return res.json({ error: `Gemini hatasi (${r.status}): ${errText.slice(0, 300)}` });
+    }
+    const data = await r.json();
+    const text = data.candidates?.[0]?.content?.parts?.map(p => p.text).join('') || '';
+    res.json({ text: text.trim() });
   } catch (err) {
     res.json({ error: 'Gemini baglanti hatasi: ' + err.message });
   }
