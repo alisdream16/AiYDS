@@ -131,7 +131,7 @@ async function askHoca(promptText, visibleText) {
   const thinking = addMsg('thinking', 'Hoca düşünüyor...');
   setStatus('düşünüyor...');
 
-  const res = await api.chat(history.slice(-16));
+  const res = await api.chat(history.slice(-16), profile?.userName || pendingName || '');
   thinking.remove();
 
   if (res.error) {
@@ -158,19 +158,47 @@ async function send(text) {
   inputEl.focus();
 }
 
+// ---------- isim sorma ----------
+
+let pendingName = '';
+
+function askName(introText, onDone) {
+  testOverlay.classList.remove('hidden');
+  testBox.innerHTML = `
+    <h2>Tanışalım 👋</h2>
+    <p>${introText}</p>
+    <input id="name-input" class="name-input" type="text" placeholder="Adın" maxlength="30" autocomplete="off" />
+    <button class="primary-btn" id="name-btn">Devam</button>`;
+  const input = document.getElementById('name-input');
+  const submit = () => {
+    const name = input.value.trim();
+    if (!name) { input.focus(); return; }
+    onDone(name.charAt(0).toUpperCase() + name.slice(1));
+  };
+  document.getElementById('name-btn').onclick = submit;
+  input.onkeydown = e => { if (e.key === 'Enter') submit(); };
+  input.focus();
+  speak(`Merhaba, ben ${config.hocaAdi}! Başlamadan önce tanışalım, adın ne?`);
+}
+
 // ---------- seviye tespit sinavi ----------
 
 function startPlacementTest() {
-  testOverlay.classList.remove('hidden');
+  askName(`Ben ${config.hocaAdi}. Seni 60 günlük hızlandırılmış programla YDS'den <b>80+</b> alır hale getireceğim. Önce adını öğrenebilir miyim?`, (name) => {
+    pendingName = name;
+    renderTestIntro();
+  });
+}
+
+function renderTestIntro() {
   testBox.innerHTML = `
-    <h2>Hoş geldin! 👋</h2>
-    <p>Ben ${config.hocaAdi}. 60 gün sonra seni YDS'den <b>80+</b> alır hale getireceğim.</p>
+    <h2>Memnun oldum, ${pendingName}! 🤝</h2>
     <p>Önce seviyeni görmem lazım. Şimdi sana YDS formatında <b>18 soruluk</b> kısa bir seviye tespit testi yapacağım.
     Bilmediğin soruda şıkkı tahmin etme, boş bırakmak yerine "Bilmiyorum" dersen zayıf konularını daha doğru tespit ederim.</p>
-    <p>Sonuca göre sana özel 60 günlük çalışma programını hazırlayacağım.</p>
+    <p>Sonuca göre sana özel <b>60 günlük hızlandırılmış çalışma programını</b> hazırlayacağım.</p>
     <button class="primary-btn" id="start-test-btn">Teste Başla</button>`;
   document.getElementById('start-test-btn').onclick = () => {
-    speak(`Hoş geldin! Ben ${config.hocaAdi}. Önce seviyeni görmek için sana kısa bir test yapacağım. Hazırsan başlayalım, heyecan yapma, bu sadece yol haritamızı çizmek için.`);
+    speak(`Memnun oldum ${pendingName}! Önce seviyeni görmek için sana kısa bir test yapacağım. Hazırsan başlayalım, heyecan yapma, bu sadece yol haritamızı çizmek için.`);
     renderTestQuestion(0, []);
   };
 }
@@ -219,6 +247,7 @@ async function finishPlacementTest(answers) {
 
   profile = {
     createdAt: new Date().toISOString(),
+    userName: pendingName,
     placement: { answers, overall, topicScores },
     plan: buildPlan(topicScores),
     currentDay: 1,
@@ -244,7 +273,7 @@ async function finishPlacementTest(answers) {
     switchView('program');
   };
 
-  speak(`Testin bitti, sonucun yüzde ${overall}. ${weak.length ? 'En çok ' + weak[0] + ' konusunda zorlanmışsın, ama merak etme.' : ''} Sana özel altmış günlük programını hazırladım. Her gün konu anlatımı, soru pratiği ve beş yeni kelime var. Düzenli çalışırsan seksenin üzerine çıkarız. Hadi ilk günden başlayalım!`);
+  speak(`Testin bitti ${profile.userName}, sonucun yüzde ${overall}. ${weak.length ? 'En çok ' + weak[0] + ' konusunda zorlanmışsın, ama merak etme.' : ''} Sana özel altmış günlük hızlandırılmış programını hazırladım. Her gün konu anlatımı, soru pratiği ve beş yeni kelime var. Düzenli çalışırsan seksenin üzerine çıkarız. Hadi ilk günden başlayalım!`);
 }
 
 // ---------- dashboard ----------
@@ -629,7 +658,20 @@ async function init() {
     return;
   }
 
+  // eski kullanicilarda isim yoksa bir defalik sor
+  if (!profile.userName) {
+    await new Promise(resolve => {
+      askName(`Ben ${config.hocaAdi}. Seni daha yakından tanımak istiyorum, adını öğrenebilir miyim?`, async (name) => {
+        profile.userName = name;
+        await saveProfile();
+        testOverlay.classList.add('hidden');
+        resolve();
+      });
+    });
+  }
+
   // kaldigi yerden karsilama
+  const isim = profile.userName;
   const today = profile.plan[profile.currentDay - 1];
   const done = taskState(profile.currentDay);
   const remaining = today.tasks.filter(x => !done[x.id]).length;
@@ -637,14 +679,14 @@ async function init() {
   let greet;
   if (remaining === 0) {
     greet = profile.currentDay >= 60
-      ? 'Tekrar hoş geldin! Altmış günlük programı tamamladın, artık tekrar ve deneme modundayız.'
-      : `Tekrar hoş geldin! Gün ${profile.currentDay} görevlerinin hepsi bitmişti. Günü tamamlayıp yeni güne geçebiliriz.`;
+      ? `Tekrar hoş geldin ${isim}! Altmış günlük programı tamamladın, artık tekrar ve deneme modundayız.`
+      : `Tekrar hoş geldin ${isim}! Gün ${profile.currentDay} görevlerinin hepsi bitmişti. Günü tamamlayıp yeni güne geçebiliriz.`;
   } else if (tp && tp.day === profile.currentDay) {
     greet = tp.taskId === 'practice'
-      ? `Tekrar hoş geldin! Gün ${profile.currentDay} programında ${today.title} çalışıyorduk. Soru pratiğinde ${tp.done} soru çözmüştün, kaldığın yerden devam edelim mi?`
-      : `Tekrar hoş geldin! Gün ${profile.currentDay} programında ${today.title} dersinin ortasındaydık. Kaldığımız bölümden devam edelim mi?`;
+      ? `Tekrar hoş geldin ${isim}! Gün ${profile.currentDay} programında ${today.title} çalışıyorduk. Soru pratiğinde ${tp.done} soru çözmüştün, kaldığın yerden devam edelim mi?`
+      : `Tekrar hoş geldin ${isim}! Gün ${profile.currentDay} programında ${today.title} dersinin ortasındaydık. Kaldığımız bölümden devam edelim mi?`;
   } else {
-    greet = `Tekrar hoş geldin! Gün ${profile.currentDay} programındayız: ${today.title}. Bugün ${remaining} görevin var, hazırsan başlayalım.`;
+    greet = `Tekrar hoş geldin ${isim}! Gün ${profile.currentDay} programındayız: ${today.title}. Bugün ${remaining} görevin var, hazırsan başlayalım.`;
   }
   addMsg('hoca', greet);
   await speak(greet);

@@ -106,9 +106,13 @@ app.put('/api/chat', auth, (req, res) => {
 app.post('/api/chat-ai', auth, async (req, res) => {
   if (!GEMINI_KEY) return res.json({ error: 'Sunucuda GEMINI_API_KEY tanımlı değil.' });
   const history = Array.isArray(req.body?.history) ? req.body.history : [];
+  const userName = String(req.body?.userName || '').slice(0, 40);
+  const systemText = userName
+    ? `${SYSTEM_PROMPT}\n\nÖğrencinin adı: ${userName}. Ona zaman zaman adıyla, samimi şekilde hitap et.`
+    : SYSTEM_PROMPT;
   const url = `https://generativelanguage.googleapis.com/v1beta/models/${config.geminiModel}:generateContent?key=${GEMINI_KEY}`;
   const body = {
-    systemInstruction: { parts: [{ text: SYSTEM_PROMPT }] },
+    systemInstruction: { parts: [{ text: systemText }] },
     contents: history.map(m => ({ role: m.role, parts: [{ text: m.text }] })),
     generationConfig: { temperature: 0.8, maxOutputTokens: 2048 }
   };
@@ -212,7 +216,7 @@ app.post('/api/tts', auth, async (req, res) => {
       body: JSON.stringify({
         text,
         model_id: config.elevenModel,
-        voice_settings: { stability: 0.5, similarity_boost: 0.75 }
+        voice_settings: config.voiceSettings || { stability: 0.5, similarity_boost: 0.75 }
       })
     });
     if (!r.ok) {

@@ -40,7 +40,7 @@ export const api = {
   },
 
   getConfig: () => req('GET', '/api/config'),
-  chat: (history) => req('POST', '/api/chat-ai', { history }),
+  chat: (history, userName) => req('POST', '/api/chat-ai', { history, userName }),
   tts: (text) => req('POST', '/api/tts', { text }),
   stt: (audioBase64, mime) => req('POST', '/api/stt', { audioBase64, mime }),
   genJson: (prompt, schema) => req('POST', '/api/gen-json', { prompt, schema }),

@@ -82,7 +82,7 @@ function listUsers() {
     const profile = readJson(code, 'profile.json');
     return {
       code,
-      name: meta.name || '',
+      name: meta.name || profile?.userName || '',
       created: meta.created,
       lastActive: meta.lastActive,
       currentDay: profile?.currentDay ?? null,
