@@ -1,13 +1,13 @@
 {
   "avatarUrl": "https://raw.githubusercontent.com/met4citizen/TalkingHead/main/avatars/brunette.glb",
   "hocaAdi": "Yedis Hoca",
-  "voiceId": "oPC5I9GKjMReiaM29gjY",
+  "voiceId": "aEJD8mYP0nuof1XHShVY",
   "elevenModel": "eleven_multilingual_v2",
   "voiceSettings": {
-    "stability": 0.55,
-    "similarity_boost": 0.8,
-    "style": 0.2,
-    "speed": 0.9,
+    "stability": 0.5,
+    "similarity_boost": 0.75,
+    "style": 0,
+    "speed": 0.95,
     "use_speaker_boost": true
   },
   "geminiModel": "gemini-flash-latest"
