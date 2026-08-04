@@ -138,7 +138,9 @@ app.post('/api/chat-ai', auth, async (req, res) => {
 app.post('/api/gen-json', auth, async (req, res) => {
   if (!GEMINI_KEY) return res.json({ error: 'Sunucuda GEMINI_API_KEY tanımlı değil.' });
   const { prompt, schema } = req.body || {};
-  const url = `https://generativelanguage.googleapis.com/v1beta/models/${config.geminiModel}:generateContent?key=${GEMINI_KEY}`;
+  // soru/kelime uretimi ucuz modelle yapilir (maliyet optimizasyonu)
+  const model = config.geminiLiteModel || config.geminiModel;
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${GEMINI_KEY}`;
   const body = {
     contents: [{ role: 'user', parts: [{ text: String(prompt || '') }] }],
     generationConfig: {

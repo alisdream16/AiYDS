@@ -290,11 +290,48 @@ function masteryOf(tid) {
   return null;
 }
 
+function buildMasteryHtml() {
+  let html = '';
+  const shown = [...GRAMMAR_ORDER, 'vocab', 'phrasal', 'sentence', 'translation', 'reading'];
+  for (const tid of shown) {
+    const m = masteryOf(tid);
+    if (m === null) continue;
+    const color = m >= 70 ? '#2b8a3e' : m >= 40 ? '#e8a33d' : '#b44646';
+    html += `
+      <div class="mastery-row">
+        <span class="m-name">${TOPICS[tid].name}</span>
+        <div class="m-track"><div class="m-fill" style="width:${m}%;background:${color}"></div></div>
+        <span class="m-pct">%${m}</span>
+      </div>`;
+  }
+  return html || '<div class="sub" style="color:#7a83a8;font-size:13px">Soru çözdükçe burada konu bazlı gelişimin görünecek.</div>';
+}
+
 function renderDashboard() {
   const dayIdx = profile.currentDay;
   const today = profile.plan[dayIdx - 1];
   const done = taskState(dayIdx);
   const pct = Math.round(((dayIdx - 1) / 60) * 100);
+
+  // gun tamamlandiysa yeni konu ertesi gune kadar kilitli (mufredat temposu)
+  const ns = profile.nextSession;
+  if (ns && ns.forDay === dayIdx && ns.date === localDateStr()) {
+    let masteryHtml = buildMasteryHtml();
+    dashEl.innerHTML = `
+      <div class="dash-header">
+        <h2>Gün ${dayIdx} / 60 — yarın başlıyor</h2>
+        <div class="sub">Hedef: YDS 80+ • Genel ilerleme %${pct}</div>
+        <div class="progress-track"><div class="progress-fill" style="width:${Math.max(pct, 2)}%"></div></div>
+      </div>
+      <div class="task-card">
+        <div class="task-label">🌙 Bugünün dersi tamamlandı!<small>Yarın saat ${ns.time}'da yeni konumuz: <b>${today.title}</b>. O zamana kadar bugün öğrendiklerini kendi kendine tekrar et — istersen Sohbet sekmesinden bana soru da sorabilirsin.</small></div>
+      </div>
+      <div class="mastery-section">
+        <h3>Konu Hakimiyetin</h3>
+        ${masteryHtml}
+      </div>`;
+    return;
+  }
 
   const taskLabel = {
     lesson: { label: '📘 Konu Anlatımı', sub: 'Hoca dersi tane tane, örneklerle anlatır' },
@@ -323,21 +360,7 @@ function renderDashboard() {
 
   const allDone = today.tasks.every(task => done[task.id]);
   const isLastDay = dayIdx >= 60;
-
-  // konu hakimiyet cubuklari
-  let masteryHtml = '';
-  const shown = [...GRAMMAR_ORDER, 'vocab', 'phrasal', 'sentence', 'translation', 'reading'];
-  for (const tid of shown) {
-    const m = masteryOf(tid);
-    if (m === null) continue;
-    const color = m >= 70 ? '#2b8a3e' : m >= 40 ? '#e8a33d' : '#b44646';
-    masteryHtml += `
-      <div class="mastery-row">
-        <span class="m-name">${TOPICS[tid].name}</span>
-        <div class="m-track"><div class="m-fill" style="width:${m}%;background:${color}"></div></div>
-        <span class="m-pct">%${m}</span>
-      </div>`;
-  }
+  const masteryHtml = buildMasteryHtml();
 
   dashEl.innerHTML = `
     <div class="dash-header">
@@ -362,10 +385,59 @@ function renderDashboard() {
     cd.onclick = async () => {
       profile.currentDay = Math.min(60, profile.currentDay + 1);
       await saveProfile();
-      renderDashboard();
-      speak(`Bugünü de bitirdin, tebrikler! Yarın gün ${profile.currentDay} seni bekliyor. Düzenli devam, başarının anahtarı bu.`);
+      askNextSessionTime();
     };
   }
+}
+
+// ---------- gun kapanisi: yarinki randevu saati ----------
+
+function localDateStr(d = new Date()) {
+  return d.toLocaleDateString('sv'); // YYYY-MM-DD
+}
+
+function spokenTime(time) {
+  const [h, m] = time.split(':').map(Number);
+  if (m === 0) return `${h}`;
+  if (m === 30) return `${h} buçuk`;
+  return `${h} ${m}`;
+}
+
+function askNextSessionTime() {
+  const nextTitle = profile.plan[profile.currentDay - 1]?.title || 'yeni konu';
+  testOverlay.classList.remove('hidden');
+  testBox.innerHTML = `
+    <h2>Bugünlük bu kadar! 🎉</h2>
+    <p>Bugünün konusunu bitirdin, tebrikler. Yarına kadar bugün öğrendiğin kelimeleri ve örnek cümleleri kendi kendine tekrar et — asıl kalıcılık o tekrarda.</p>
+    <p>Yarınki konumuz: <b>${nextTitle}</b></p>
+    <p><b>Yarın saat kaçta çalışalım?</b></p>
+    <div id="time-quick" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px"></div>
+    <div style="display:flex;gap:10px;align-items:center">
+      <input type="time" id="next-time" value="19:00" class="name-input" style="margin-bottom:0;flex:1" />
+      <button class="primary-btn" id="next-time-btn">Sözleştik!</button>
+    </div>`;
+
+  const finish = async (time) => {
+    profile.nextSession = { forDay: profile.currentDay, time, date: localDateStr() };
+    await saveProfile();
+    testOverlay.classList.add('hidden');
+    renderDashboard();
+    speak(`Süper, sözleştik ${profile.userName}! Yarın saat ${spokenTime(time)}'da burada olacağım, yeni konumuzla seni bekliyorum. O zamana kadar bugünkü kelimeleri kendi kendine tekrar et. Görüşmek üzere!`);
+  };
+
+  const quick = document.getElementById('time-quick');
+  for (const t of ['09:00', '13:00', '18:00', '21:00']) {
+    const b = document.createElement('button');
+    b.className = 'option-btn';
+    b.style.width = 'auto';
+    b.textContent = t;
+    b.onclick = () => finish(t);
+    quick.appendChild(b);
+  }
+  document.getElementById('next-time-btn').onclick = () => {
+    const t = document.getElementById('next-time').value;
+    if (t) finish(t);
+  };
 }
 
 async function markTaskDone(taskId) {
@@ -676,7 +748,31 @@ async function init() {
   const done = taskState(profile.currentDay);
   const remaining = today.tasks.filter(x => !done[x.id]).length;
   const tp = profile.taskProgress;
+  const ns = profile.nextSession;
   let greet;
+  if (ns && ns.forDay === profile.currentDay && ns.date === localDateStr()) {
+    // gunu bugun bitirdi, yeni konu yarin acilacak
+    greet = `Bugünün dersini zaten bitirdin ${isim}, helal olsun! Yarın saat ${spokenTime(ns.time)}'da ${today.title} konusuyla devam edeceğiz. O zamana kadar bugün öğrendiklerini tekrar et, istersen bana buradan soru da sorabilirsin.`;
+    addMsg('hoca', greet);
+    await speak(greet);
+    return;
+  }
+  if (ns && ns.forDay === profile.currentDay && ns.date !== localDateStr() && ns.time) {
+    // randevu gunu geldi: saate gore karsila
+    const [h, m] = ns.time.split(':').map(Number);
+    const nowMin = new Date().getHours() * 60 + new Date().getMinutes();
+    const apptMin = h * 60 + m;
+    let punctual;
+    if (Math.abs(nowMin - apptMin) <= 45) punctual = 'Tam sözleştiğimiz saatte geldin, aferin sana, disiplin böyle olur!';
+    else if (nowMin < apptMin) punctual = `Saat ${spokenTime(ns.time)}'da sözleşmiştik ama erken gelmişsin, bu çalışkanlığı sevdim!`;
+    else punctual = `Saat ${spokenTime(ns.time)}'da sözleşmiştik, biraz geciktin ama hiç dert değil, önemli olan gelmen.`;
+    greet = `Hoş geldin ${isim}! ${punctual} Bugünkü konumuz: ${today.title}. Hazırsan başlayalım!`;
+    delete profile.nextSession;
+    await saveProfile();
+    addMsg('hoca', greet);
+    await speak(greet);
+    return;
+  }
   if (remaining === 0) {
     greet = profile.currentDay >= 60
       ? `Tekrar hoş geldin ${isim}! Altmış günlük programı tamamladın, artık tekrar ve deneme modundayız.`

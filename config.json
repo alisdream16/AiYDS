@@ -10,5 +10,6 @@
     "speed": 0.95,
     "use_speaker_boost": true
   },
-  "geminiModel": "gemini-flash-latest"
+  "geminiModel": "gemini-flash-latest",
+  "geminiLiteModel": "gemini-flash-lite-latest"
 }
