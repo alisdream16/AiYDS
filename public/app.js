@@ -76,11 +76,35 @@ function splitSentences(text) {
 
 // ---------- ses ----------
 
-function playChunk(ttsResult) {
+// Tek ses kurali: ayni anda yalnizca bir konusma calar. Yeni konusma
+// baslarken onceki aninda susturulur (yanki / ust uste binme onlenir).
+let speakGen = 0;      // her yeni konusmada artar; eski zincirler kendini iptal eder
+let currentAudio = null;
+
+function stopSpeaking() {
+  speakGen++;
+  if (currentAudio) {
+    try { currentAudio.pause(); } catch {}
+    currentAudio = null;
+  }
+  avatar.stopSpeech();
+}
+
+function playChunk(ttsResult, gen) {
   return new Promise(resolve => {
+    if (gen !== speakGen) return resolve(); // bu konusma iptal edildi
     const audio = new Audio('data:audio/mpeg;base64,' + ttsResult.audioBase64);
-    const done = () => { avatar.stopSpeech(); resolve(); };
+    currentAudio = audio;
+    let finished = false;
+    const done = () => {
+      if (finished) return;
+      finished = true;
+      if (currentAudio === audio) currentAudio = null;
+      avatar.stopSpeech();
+      resolve();
+    };
     audio.onended = done;
+    audio.onpause = () => { if (!audio.ended) done(); }; // stopSpeaking ile susturuldu
     audio.onerror = () => {
       console.error('Ses calma hatasi:', audio.error);
       addMsg('system', 'Ses çalınamadı: ' + (audio.error?.message || 'bilinmeyen hata'));
@@ -101,10 +125,14 @@ async function speak(text) {
   if (!clean) return;
   const chunks = splitSentences(clean);
 
+  stopSpeaking();          // varsa onceki konusmayi sustur
+  const gen = speakGen;    // bu konusmanin kimligi
+
   setStatus('konuşuyor...', true);
   let nextPromise = api.tts(chunks[0]);
   for (let i = 0; i < chunks.length; i++) {
     const result = await nextPromise;
+    if (gen !== speakGen) break; // yeni bir konusma basladi, bu zinciri birak
     if (i + 1 < chunks.length) nextPromise = api.tts(chunks[i + 1]);
     if (result.error) {
       console.error('TTS hatasi:', result.error);
@@ -116,9 +144,9 @@ async function speak(text) {
       }
       break;
     }
-    await playChunk(result);
+    await playChunk(result, gen);
   }
-  setStatus('hazır', false);
+  if (gen === speakGen) setStatus('hazır', false);
 }
 
 // ---------- Gemini sohbet ----------
@@ -822,7 +850,10 @@ micBtn.addEventListener('click', async () => {
   }
   if (busy) return;
   try {
-    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    stopSpeaking(); // hoca konusuyorsa sustur, sesi kayda karismasin
+    const stream = await navigator.mediaDevices.getUserMedia({
+      audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true }
+    });
     recChunks = [];
     recorder = new MediaRecorder(stream);
     recorder.ondataavailable = e => { if (e.data.size) recChunks.push(e.data); };
