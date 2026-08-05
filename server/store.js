@@ -80,13 +80,23 @@ function listUsers() {
   const idx = readIndex();
   return Object.entries(idx.users).map(([code, meta]) => {
     const profile = readJson(code, 'profile.json');
+    const time = readJson(code, 'time.json');
+    let qCorrect = 0, qTotal = 0;
+    for (const st of Object.values(profile?.topicStats || {})) {
+      qCorrect += st.correct;
+      qTotal += st.total;
+    }
     return {
       code,
       name: meta.name || profile?.userName || '',
       created: meta.created,
       lastActive: meta.lastActive,
       currentDay: profile?.currentDay ?? null,
-      placementScore: profile?.placement?.overall ?? null
+      placementScore: profile?.placement?.overall ?? null,
+      studyTotal: time?.total || 0,
+      questionsAnswered: qTotal,
+      accuracy: qTotal ? Math.round((qCorrect / qTotal) * 100) : null,
+      vocabCount: profile?.vocabLearned?.length || 0
     };
   });
 }

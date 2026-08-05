@@ -173,6 +173,30 @@ app.post('/api/gen-json', auth, async (req, res) => {
   }
 });
 
+// ---- Calisma suresi takibi ----
+// Istemci uygulama acik ve gorunurken dakikada bir nabiz atar; sure sunucuda birikir.
+// Ayri dosyada tutulur (time.json) ki istemcinin profil kayitlariyla cakismasin.
+
+function trDateStr() {
+  // Turkiye saatine gore gun (UTC+3)
+  return new Date(Date.now() + 3 * 3600 * 1000).toISOString().slice(0, 10);
+}
+
+app.post('/api/heartbeat', auth, (req, res) => {
+  const t = store.readJson(req.code, 'time.json') || { total: 0, byDate: {} };
+  const today = trDateStr();
+  t.total += 60;
+  t.byDate[today] = (t.byDate[today] || 0) + 60;
+  store.writeJson(req.code, 'time.json', t);
+  store.touch(req.code);
+  res.json({ total: t.total, today: t.byDate[today] });
+});
+
+app.get('/api/stats', auth, (req, res) => {
+  const t = store.readJson(req.code, 'time.json') || { total: 0, byDate: {} };
+  res.json({ total: t.total, today: t.byDate[trDateStr()] || 0 });
+});
+
 // ---- Gercek YDS tarzi soru bankasi (PDF'ten alinan 200 soru) ----
 let questionBank = [];
 try {

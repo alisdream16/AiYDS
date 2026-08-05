@@ -46,7 +46,7 @@
 
     <div class="card" id="users-card" style="display:none">
       <table>
-        <thead><tr><th>Kod</th><th>İsim</th><th>Gün</th><th>Test</th><th>Son Aktif</th><th></th></tr></thead>
+        <thead><tr><th>Kod</th><th>İsim</th><th>Gün</th><th>Test</th><th>Soru</th><th>Kelime</th><th>Süre</th><th>Son Aktif</th><th></th></tr></thead>
         <tbody id="users-body"></tbody>
       </table>
     </div>
@@ -75,6 +75,18 @@
       const d = new Date(iso);
       return d.toLocaleDateString('tr-TR') + ' ' + d.toLocaleTimeString('tr-TR', {hour:'2-digit',minute:'2-digit'});
     }
+    function fmtDur(sec) {
+      if (!sec || sec < 60) return '—';
+      const h = Math.floor(sec / 3600), m = Math.round((sec % 3600) / 60);
+      return h > 0 ? h + ' sa ' + m + ' dk' : m + ' dk';
+    }
+    function activeCell(iso) {
+      if (!iso) return '—';
+      if (Date.now() - new Date(iso).getTime() < 3 * 60 * 1000) {
+        return '<span style="color:#7ee787">🟢 çevrimiçi</span>';
+      }
+      return '<span class="muted">' + fmt(iso) + '</span>';
+    }
     async function loadUsers() {
       const users = await apiReq('GET', '/api/admin/users');
       localStorage.setItem('aiyds_admin', adminCode());
@@ -89,7 +101,10 @@
           '<td>' + (u.name || '<span class="muted">—</span>') + '</td>' +
           '<td>' + (u.currentDay ? u.currentDay + '/60' : '<span class="muted">test yok</span>') + '</td>' +
           '<td>' + (u.placementScore !== null ? '%' + u.placementScore : '—') + '</td>' +
-          '<td class="muted">' + fmt(u.lastActive) + '</td>' +
+          '<td>' + (u.questionsAnswered ? u.questionsAnswered + (u.accuracy !== null ? ' <span class="muted">(%' + u.accuracy + ')</span>' : '') : '—') + '</td>' +
+          '<td>' + (u.vocabCount || '—') + '</td>' +
+          '<td>' + fmtDur(u.studyTotal) + '</td>' +
+          '<td>' + activeCell(u.lastActive) + '</td>' +
           '<td><button class="danger" onclick="delUser(\'' + u.code + '\')">Sil</button></td>';
         body.appendChild(tr);
       }
@@ -109,6 +124,13 @@
       loadUsers();
     }
     if (localStorage.getItem('aiyds_admin')) loadUsers().catch(()=>{});
+    // cevrimici durumu guncel kalsin
+    setInterval(() => {
+      if (document.visibilityState === 'visible' && localStorage.getItem('aiyds_admin')
+          && document.getElementById('users-card').style.display !== 'none') {
+        loadUsers().catch(()=>{});
+      }
+    }, 60000);
   </script>
 </body>
 </html>

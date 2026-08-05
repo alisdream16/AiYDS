@@ -88,6 +88,37 @@ body {
 }
 .tab-btn.active { color: #e8eaf2; border-bottom-color: #4c6ef5; }
 
+#logout-btn {
+  margin-left: auto;
+  background: transparent;
+  color: #7a83a8;
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 8px;
+  padding: 5px 12px;
+  font-size: 12.5px;
+  cursor: pointer;
+  align-self: center;
+  margin-bottom: 6px;
+}
+#logout-btn:hover { color: #e8eaf2; border-color: rgba(255,255,255,0.3); }
+
+/* ---- Istatistik karti ---- */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.stat-box {
+  background: #1b2140;
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 11px;
+  padding: 10px 8px;
+  text-align: center;
+}
+.stat-box .s-val { font-size: 15px; font-weight: 700; color: #8fb3ff; }
+.stat-box .s-label { font-size: 11px; color: #9aa3c7; margin-top: 3px; }
+
 .view {
   flex: 1;
   display: flex;

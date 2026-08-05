@@ -318,6 +318,50 @@ function masteryOf(tid) {
   return null;
 }
 
+// ---------- calisma suresi ve istatistikler ----------
+
+let studyTime = { total: 0, today: 0 };
+
+function fmtDur(sec) {
+  if (!sec || sec < 60) return '0 dk';
+  const h = Math.floor(sec / 3600);
+  const m = Math.round((sec % 3600) / 60);
+  return h > 0 ? `${h} sa ${m} dk` : `${m} dk`;
+}
+
+function overallStats() {
+  let c = 0, t = 0;
+  for (const st of Object.values(profile.topicStats || {})) { c += st.correct; t += st.total; }
+  return { q: t, acc: t ? Math.round((c / t) * 100) : null, vocab: (profile.vocabLearned || []).length };
+}
+
+function buildStatsHtml() {
+  const s = overallStats();
+  return `
+    <div class="stats-grid">
+      <div class="stat-box"><div class="s-val" id="st-today">${fmtDur(studyTime.today)}</div><div class="s-label">Bugün çalışma</div></div>
+      <div class="stat-box"><div class="s-val" id="st-total">${fmtDur(studyTime.total)}</div><div class="s-label">Toplam çalışma</div></div>
+      <div class="stat-box"><div class="s-val">${s.q}${s.acc !== null ? ` (%${s.acc})` : ''}</div><div class="s-label">Soru (doğruluk)</div></div>
+      <div class="stat-box"><div class="s-val">${s.vocab}</div><div class="s-label">Öğrenilen kelime</div></div>
+    </div>`;
+}
+
+function updateStatsCard() {
+  const t1 = document.getElementById('st-today');
+  const t2 = document.getElementById('st-total');
+  if (t1) t1.textContent = fmtDur(studyTime.today);
+  if (t2) t2.textContent = fmtDur(studyTime.total);
+}
+
+// dakikada bir: uygulama acik ve sekme gorunurken sure isle
+setInterval(async () => {
+  if (document.visibilityState !== 'visible' || !api.hasCode() || !profile) return;
+  try {
+    const r = await api.heartbeat();
+    if (r && !r.error) { studyTime = { total: r.total, today: r.today }; updateStatsCard(); }
+  } catch {}
+}, 60000);
+
 function buildMasteryHtml() {
   let html = '';
   const shown = [...GRAMMAR_ORDER, 'vocab', 'phrasal', 'sentence', 'translation', 'reading'];
@@ -351,6 +395,7 @@ function renderDashboard() {
         <div class="sub">Hedef: YDS 80+ • Genel ilerleme %${pct}</div>
         <div class="progress-track"><div class="progress-fill" style="width:${Math.max(pct, 2)}%"></div></div>
       </div>
+      ${buildStatsHtml()}
       <div class="task-card">
         <div class="task-label">🌙 Bugünün dersi tamamlandı!<small>Yarın saat ${ns.time}'da yeni konumuz: <b>${today.title}</b>. O zamana kadar bugün öğrendiklerini kendi kendine tekrar et — istersen Sohbet sekmesinden bana soru da sorabilirsin.</small></div>
       </div>
@@ -396,6 +441,7 @@ function renderDashboard() {
       <div class="sub">Hedef: YDS 80+ • Genel ilerleme %${pct}</div>
       <div class="progress-track"><div class="progress-fill" style="width:${Math.max(pct, 2)}%"></div></div>
     </div>
+    ${buildStatsHtml()}
     ${tasksHtml}
     <button class="complete-day-btn" id="complete-day" ${allDone && !isLastDay ? '' : 'disabled'}>
       ${isLastDay ? '🏁 Program tamamlandı!' : allDone ? 'Günü Tamamla → Gün ' + (dayIdx + 1) : 'Günü bitirmek için tüm görevleri tamamla'}
@@ -797,6 +843,10 @@ async function init() {
   if (warnings.length) showWarn(warnings.join(' '));
 
   profile = await api.getProfile();
+  try {
+    const st = await api.stats();
+    if (st && !st.error) studyTime = { total: st.total, today: st.today };
+  } catch {}
   if (profile?.placement) {
     // plan sablonu guncellenmis olabilir: plani yeniden kur, ilerlemeyi koru
     profile.plan = buildPlan(profile.placement.topicScores);
@@ -894,6 +944,11 @@ inputEl.addEventListener('keydown', e => {
 });
 document.querySelectorAll('.tab-btn').forEach(btn => {
   btn.addEventListener('click', () => switchView(btn.dataset.view));
+});
+document.getElementById('logout-btn').addEventListener('click', () => {
+  if (confirm('Çıkış yapmak istediğine emin misin? İlerlemen hesabında saklanır, kodunla tekrar girebilirsin.')) {
+    api.logout();
+  }
 });
 
 // ---------- sesli soru sorma (mikrofon) ----------
