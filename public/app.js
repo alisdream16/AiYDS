@@ -546,9 +546,13 @@ const QUESTION_SCHEMA = {
     question: { type: 'string' },
     options: { type: 'array', items: { type: 'string' }, minItems: 5, maxItems: 5 },
     correctIndex: { type: 'integer', minimum: 0, maximum: 4 },
-    explanation: { type: 'string', description: 'Turkce kisa cozum aciklamasi, 2-3 cumle' }
+    sentenceMeaning: { type: 'string', description: 'Dogru cevap yerlestirilmis cumlenin Turkce cevirisi' },
+    vocabNotes: { type: 'string', description: 'Cumledeki onemli kelimelerin Turkce anlamlari, kisa' },
+    explanation: { type: 'string', description: 'Dogru cevabin nedeni, Turkce 2-3 cumle' },
+    optionAnalysis: { type: 'array', items: { type: 'string' }, minItems: 5, maxItems: 5, description: 'Her sik icin neden dogru/yanlis, sik sirasiyla, Turkce' },
+    tenseComparison: { type: 'string', description: 'Konu zaman/gramer ise ayni cumlenin diger zamanlarla kullanimi ve anlam farklari; degilse bos' }
   },
-  required: ['question', 'options', 'correctIndex', 'explanation']
+  required: ['question', 'options', 'correctIndex', 'sentenceMeaning', 'vocabNotes', 'explanation', 'optionAnalysis']
 };
 
 function questionPrompt(topicId) {
@@ -557,7 +561,31 @@ function questionPrompt(topicId) {
   const topic = mixed ? 'YDS mufredatindan karisik (gramer, kelime veya okuma)' : `${TOPICS[topicId].name}: ${TOPICS[topicId].desc}`;
   const level = topicId ? (masteryOf(topicId) ?? 50) : 50;
   const diff = level >= 70 ? 'zor' : level >= 40 ? 'orta' : 'kolay-orta';
-  return `YDS formatinda OZGUN bir coktan secmeli Ingilizce sorusu uret. Konu: ${topic}. Zorluk: ${diff}. 5 secenek olsun, tek dogru cevap. Aciklamayi Turkce yaz. Soru metni Ingilizce olsun.${recent ? `\nSu sorulari tekrar etme:\n${recent}` : ''}`;
+  return `Gercek cikmis YDS (OSYM) sorularinin tarzini ve kaliplarini birebir taklit eden OZGUN bir coktan secmeli Ingilizce soru uret. Konu: ${topic}. Zorluk: ${diff}. Soru cumlesi OSYM tarzinda akademik icerikli olsun (bilim, tarih, cevre, saglik, teknoloji, toplum). 5 secenek, tek dogru cevap; celdiriciler OSYM'nin tipik tuzaklari gibi olsun. Tum aciklama alanlarini TURKCE yaz: sentenceMeaning = dogru cevap yerlestirilmis cumlenin tam Turkce cevirisi; vocabNotes = cumledeki onemli kelimelerin anlamlari (or: implement uygulamak, policy politika); explanation = dogru cevabin neden dogru oldugu; optionAnalysis = 5 sikkin her biri icin neden dogru ya da neden yanlis oldugu (sik sirasiyla); tenseComparison = konu zaman/gramer ise ayni cumlenin diger zamanlarla/yapilarla kullanimi ve anlam farki, degilse bos birak.${recent ? `\nSu sorulari tekrar etme:\n${recent}` : ''}`;
+}
+
+function esc(s) {
+  const d = document.createElement('div');
+  d.textContent = s ?? '';
+  return d.innerHTML;
+}
+
+// Banka sorusu icin Turkce analiz uretimi (soru ekrandayken arka planda hazirlanir)
+const ANALYSIS_SCHEMA = {
+  type: 'object',
+  properties: {
+    sentenceMeaning: QUESTION_SCHEMA.properties.sentenceMeaning,
+    vocabNotes: QUESTION_SCHEMA.properties.vocabNotes,
+    explanation: QUESTION_SCHEMA.properties.explanation,
+    optionAnalysis: QUESTION_SCHEMA.properties.optionAnalysis,
+    tenseComparison: QUESTION_SCHEMA.properties.tenseComparison
+  },
+  required: ['sentenceMeaning', 'vocabNotes', 'explanation', 'optionAnalysis']
+};
+
+function analysisPrompt(q) {
+  const opts = q.options.map((o, i) => `${LETTERS[i]}) ${o}`).join(' ');
+  return `Su YDS sorusunu TURKCE analiz et.${q.passage ? ` Paragraf: ${q.passage}` : ''} Soru: ${q.question} Siklar: ${opts} Dogru cevap: ${LETTERS[q.correctIndex]}. Alanlar: sentenceMeaning = dogru cevap yerlestirilmis cumlenin tam Turkce cevirisi; vocabNotes = cumledeki onemli kelimelerin Turkce anlamlari; explanation = dogru cevabin neden dogru oldugu (2-3 cumle); optionAnalysis = 5 sikkin her biri icin neden dogru ya da neden yanlis (sik sirasiyla); tenseComparison = soru zaman/gramer testi ise ayni cumlenin diger zamanlarla kullanimi, degilse bos.`;
 }
 
 function renderQuestionCard(q, num, total) {
@@ -566,7 +594,7 @@ function renderQuestionCard(q, num, total) {
     card.className = 'q-card';
     card.innerHTML = `
       <div class="q-title">Soru ${num}/${total}</div>
-      ${q.passage ? `<div class="passage">${q.passage}</div>` : ''}
+      ${q.passage ? `<div class="passage">${esc(q.passage)}</div>` : ''}
       <div class="q-text"></div>
       <div class="q-opts"></div>`;
     card.querySelector('.q-text').textContent = q.question;
@@ -579,13 +607,31 @@ function renderQuestionCard(q, num, total) {
         optsEl.querySelectorAll('button').forEach(b => b.disabled = true);
         optsEl.children[q.correctIndex].classList.add('correct');
         if (i !== q.correctIndex) btn.classList.add('wrong');
-        resolve(i); // secilen sik
+        resolve({ answer: i, card });
       };
       optsEl.appendChild(btn);
     });
     chatEl.appendChild(card);
     chatEl.scrollTop = chatEl.scrollHeight;
   });
+}
+
+// Soru sonrasi tam Turkce analiz kutusu (anlam, kelimeler, sik analizi, zaman karsilastirmasi)
+function appendQuestionDetail(card, q) {
+  const lines = [];
+  if (q.sentenceMeaning) lines.push(`<div><b>📖 Anlam:</b> ${esc(q.sentenceMeaning)}</div>`);
+  if (q.vocabNotes) lines.push(`<div><b>🔤 Kelimeler:</b> ${esc(q.vocabNotes)}</div>`);
+  if (q.explanation) lines.push(`<div><b>✅ Doğru cevap ${LETTERS[q.correctIndex]}:</b> ${esc(q.explanation)}</div>`);
+  if (q.optionAnalysis?.length === 5) {
+    lines.push('<div><b>🔍 Şık analizi:</b><br>' + q.optionAnalysis.map((a, i) => `<b>${LETTERS[i]})</b> ${esc(a)}`).join('<br>') + '</div>');
+  }
+  if (q.tenseComparison) lines.push(`<div><b>⏱ Diğer zamanlarla:</b> ${esc(q.tenseComparison)}</div>`);
+  if (!lines.length) return;
+  const detail = document.createElement('div');
+  detail.className = 'q-detail';
+  detail.innerHTML = lines.join('');
+  card.appendChild(detail);
+  chatEl.scrollTop = chatEl.scrollHeight;
 }
 
 async function startPractice(today) {
@@ -610,14 +656,37 @@ async function startPractice(today) {
 
   for (let i = startFrom; i < total; i++) {
     setStatus('soru hazırlanıyor...');
-    const res = await api.genJson(questionPrompt(topicId), QUESTION_SCHEMA);
-    if (res.error) { addMsg('system', res.error); busy = false; setStatus('hazır'); return; }
-    const q = res.data;
+
+    // Sorularin yarisi gercek YDS tarzi soru bankasindan, yarisi uretilir
+    let q = null;
+    let analysisPromise = null;
+    if (i % 2 === 0) {
+      const br = await api.bankNext(topicId, profile.usedBankIds || []);
+      if (br.q) {
+        q = br.q;
+        // analiz, ogrenci soruyu okurken arka planda hazirlanir
+        analysisPromise = api.genJson(analysisPrompt(q), ANALYSIS_SCHEMA);
+      }
+    }
+    if (!q) {
+      const res = await api.genJson(questionPrompt(topicId), QUESTION_SCHEMA);
+      if (res.error) { addMsg('system', res.error); busy = false; setStatus('hazır'); return; }
+      q = res.data;
+    }
     sessionQuestions.push(q.question);
     setStatus('hazır');
 
-    const myAnswer = await renderQuestionCard(q, i + 1, total);
+    const { answer: myAnswer, card } = await renderQuestionCard(q, i + 1, total);
     const isCorrect = myAnswer === q.correctIndex;
+
+    if (q.id) {
+      profile.usedBankIds = [...(profile.usedBankIds || []), q.id];
+    }
+    if (analysisPromise) {
+      const ar = await analysisPromise;
+      if (!ar.error && ar.data) Object.assign(q, ar.data);
+    }
+    appendQuestionDetail(card, q);
 
     // istatistik guncelle (karisik deneme sorulari konu istatistigine yazilmaz)
     if (topicId) {
@@ -630,19 +699,19 @@ async function startPractice(today) {
     await saveProfile();
 
     if (isCorrect) {
-      const fb = ['Doğru, aferin!', 'Evet, çok güzel!', 'Harika, doğru cevap!'][i % 3];
-      addMsg('hoca', fb);
-      await speak(fb);
+      const praise = ['Doğru, aferin!', 'Evet, çok güzel!', 'Harika, doğru cevap!'][i % 3];
+      await speak(`${praise} ${q.explanation || ''}`);
     } else {
-      // yanlis cevap: kararlastirilan formatla detayli anlatim
-      const optsText = q.options.map((o, oi) => `${LETTERS[oi]}) ${o}`).join(' ');
-      await askHoca(
-        `GÖREV - YANLIŞ SORU ANLATIMI. Öğrenci şu YDS sorusunu yanlış yaptı.` +
-        (q.passage ? ` Paragraf: ${q.passage}` : '') +
-        ` Soru: ${q.question} Şıklar: ${optsText} Doğru cevap: ${LETTERS[q.correctIndex]}. Öğrencinin cevabı: ${LETTERS[myAnswer]}.` +
-        ` Önce doğru cevabın hangi şık olduğunu söyle, sonra doğru cevaplı tam cümleyi kararlaştırılan formatla anlat: cümle, Türkçe anlamı, önemli kelimelerin anlamları tek tek, ilgili gramer yapısı/zamanı, öğrencinin işaretlediği şıkkın neden yanlış olduğu. Kısa ve net ol. İpucu olarak çözüm: ${q.explanation}`,
-        null
-      );
+      // yanlis cevap: kararlastirilan formatla sesli anlatim (analiz kutusu zaten ekranda)
+      const parts = [
+        `Yanlış oldu, doğru cevap ${LETTERS[q.correctIndex]} şıkkıydı.`,
+        q.sentenceMeaning ? `Cümlenin anlamı: ${q.sentenceMeaning}` : '',
+        q.vocabNotes ? `Kelimelere bakalım: ${q.vocabNotes}.` : '',
+        q.explanation || '',
+        q.optionAnalysis?.[myAnswer] ? `Senin işaretlediğin ${LETTERS[myAnswer]} şıkkı ise şu yüzden olmaz: ${q.optionAnalysis[myAnswer]}` : '',
+        q.tenseComparison || ''
+      ].filter(Boolean).join(' ');
+      await speak(parts);
     }
   }
 

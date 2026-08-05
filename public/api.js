@@ -44,6 +44,7 @@ export const api = {
   tts: (text) => req('POST', '/api/tts', { text }),
   stt: (audioBase64, mime) => req('POST', '/api/stt', { audioBase64, mime }),
   genJson: (prompt, schema) => req('POST', '/api/gen-json', { prompt, schema }),
+  bankNext: (topicId, usedIds) => req('POST', '/api/bank-next', { topicId, usedIds }),
   getProfile: () => req('GET', '/api/profile'),
   saveProfile: (profile) => req('PUT', '/api/profile', profile),
   getChat: () => req('GET', '/api/chat'),

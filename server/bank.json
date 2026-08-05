@@ -1,0 +1,2602 @@
+[
+ {
+  "id": 1,
+  "question": "The financial institution has decided to ---- the new waste management system despite heavy criticism.",
+  "options": [
+   "abandon",
+   "hesitate",
+   "implement",
+   "complicate",
+   "ignore"
+  ],
+  "correctIndex": 2,
+  "topicId": "vocab"
+ },
+ {
+  "id": 2,
+  "question": "Recent studies by the investment firm have ---- that the supply chain is more complex than previously thought.",
+  "options": [
+   "denied",
+   "demonstrated",
+   "concealed",
+   "forgotten",
+   "fabricated"
+  ],
+  "correctIndex": 1,
+  "topicId": "vocab"
+ },
+ {
+  "id": 3,
+  "question": "In order to ---- the negative effects of the educational reform, the management team must take immediate action.",
+  "options": [
+   "worsen",
+   "mitigate",
+   "accelerate",
+   "overlook",
+   "praise"
+  ],
+  "correctIndex": 1,
+  "topicId": "vocab"
+ },
+ {
+  "id": 4,
+  "question": "The sudden ---- of the tech company caused widespread panic regarding the social welfare program.",
+  "options": [
+   "recovery",
+   "emergence",
+   "collapse",
+   "stagnation",
+   "expansion"
+  ],
+  "correctIndex": 2,
+  "topicId": "vocab"
+ },
+ {
+  "id": 5,
+  "question": "It is crucial for the research group to remain ---- when evaluating the economic policy.",
+  "options": [
+   "ignorant",
+   "biased",
+   "vulnerable",
+   "hostile",
+   "impartial"
+  ],
+  "correctIndex": 4,
+  "topicId": "vocab"
+ },
+ {
+  "id": 6,
+  "question": "The regulatory commission successfully managed to ---- the challenges associated with the artificial intelligence model.",
+  "options": [
+   "avoid",
+   "multiply",
+   "create",
+   "succumb",
+   "overcome"
+  ],
+  "correctIndex": 4,
+  "topicId": "vocab"
+ },
+ {
+  "id": 7,
+  "question": "Due to unforeseen issues with the international team, the economic policy had to be ---- until next year.",
+  "options": [
+   "promoted",
+   "postponed",
+   "maintained",
+   "revealed",
+   "accelerated"
+  ],
+  "correctIndex": 1,
+  "topicId": "vocab"
+ },
+ {
+  "id": 8,
+  "question": "The latest independent commission is specifically designed to ---- the overall efficiency of the vaccine distribution plan.",
+  "options": [
+   "confuse",
+   "diminish",
+   "harm",
+   "restrict",
+   "enhance"
+  ],
+  "correctIndex": 4,
+  "topicId": "vocab"
+ },
+ {
+  "id": 9,
+  "question": "Several proposals by the bipartisan committee were completely ---- during the debate over the security protocol.",
+  "options": [
+   "discovered",
+   "rejected",
+   "constructed",
+   "preserved",
+   "analyzed"
+  ],
+  "correctIndex": 1,
+  "topicId": "vocab"
+ },
+ {
+  "id": 10,
+  "question": "The scientific community was widely ---- for its highly innovative approach to the stock exchange.",
+  "options": [
+   "mocked",
+   "rejected",
+   "praised",
+   "ignored",
+   "condemned"
+  ],
+  "correctIndex": 2,
+  "topicId": "vocab"
+ },
+ {
+  "id": 11,
+  "question": "Unless the parliament takes steps to protect the cybersecurity framework, the situation will ---- rapidly.",
+  "options": [
+   "stabilize",
+   "improve",
+   "deteriorate",
+   "recover",
+   "flourish"
+  ],
+  "correctIndex": 2,
+  "topicId": "vocab"
+ },
+ {
+  "id": 12,
+  "question": "The new regulations imposed by the task force are heavily ---- on the success of the vaccine distribution plan.",
+  "options": [
+   "dependent",
+   "unrelated",
+   "resistant",
+   "hostile",
+   "immune"
+  ],
+  "correctIndex": 0,
+  "topicId": "vocab"
+ },
+ {
+  "id": 13,
+  "question": "By the time the city council intervenes, the wildlife conservation project ---- irreversible damage.",
+  "options": [
+   "is suffering",
+   "suffers",
+   "had suffered",
+   "will have suffered",
+   "to suffer"
+  ],
+  "correctIndex": 3,
+  "topicId": "tenses"
+ },
+ {
+  "id": 14,
+  "question": "The bipartisan committee argued that the supply chain is too ---- to be resolved quickly.",
+  "options": [
+   "trivial",
+   "irrelevant",
+   "straightforward",
+   "complex",
+   "simple"
+  ],
+  "correctIndex": 3,
+  "topicId": "vocab"
+ },
+ {
+  "id": 15,
+  "question": "Researchers at the university senate are trying to find out how the infrastructure project ---- to environmental changes.",
+  "options": [
+   "destroys",
+   "fails",
+   "adapts",
+   "forces",
+   "ignores"
+  ],
+  "correctIndex": 2,
+  "topicId": "vocab"
+ },
+ {
+  "id": 16,
+  "question": "The primary goal of the research group is to ensure that the supply chain remains completely ----.",
+  "options": [
+   "exposed",
+   "intact",
+   "contaminated",
+   "vulnerable",
+   "shattered"
+  ],
+  "correctIndex": 1,
+  "topicId": "vocab"
+ },
+ {
+  "id": 17,
+  "question": "The healthcare provider has allocated a massive budget to ---- the development of the space exploration program.",
+  "options": [
+   "obscure",
+   "accelerate",
+   "forbid",
+   "delay",
+   "hinder"
+  ],
+  "correctIndex": 1,
+  "topicId": "vocab"
+ },
+ {
+  "id": 18,
+  "question": "Despite the efforts of the organization, the housing market continues to ---- at an alarming rate.",
+  "options": [
+   "succeed",
+   "expand",
+   "improve",
+   "emerge",
+   "shrink"
+  ],
+  "correctIndex": 4,
+  "topicId": "vocab"
+ },
+ {
+  "id": 19,
+  "question": "The board of directors warned that relying too much on the cybersecurity framework could be incredibly ----.",
+  "options": [
+   "beneficial",
+   "hazardous",
+   "lucrative",
+   "safe",
+   "secure"
+  ],
+  "correctIndex": 1,
+  "topicId": "vocab"
+ },
+ {
+  "id": 20,
+  "question": "According to the management team, the most ---- factor in this crisis is the lack of proper vaccine distribution plan.",
+  "options": [
+   "insignificant",
+   "crucial",
+   "obsolete",
+   "redundant",
+   "minor"
+  ],
+  "correctIndex": 1,
+  "topicId": "vocab"
+ },
+ {
+  "id": 21,
+  "question": "The independent commission was forced to ---- its original plans for the educational reform due to financial constraints.",
+  "options": [
+   "protect",
+   "deny",
+   "enforce",
+   "maintain",
+   "alter"
+  ],
+  "correctIndex": 4,
+  "topicId": "vocab"
+ },
+ {
+  "id": 22,
+  "question": "If the healthcare provider had acted earlier, the collapse of the urban development could have been ----.",
+  "options": [
+   "accelerated",
+   "prevented",
+   "caused",
+   "worsened",
+   "encouraged"
+  ],
+  "correctIndex": 1,
+  "topicId": "vocab"
+ },
+ {
+  "id": 23,
+  "question": "The task force is currently investigating whether the tax legislation was intentionally ----.",
+  "options": [
+   "protected",
+   "respected",
+   "clarified",
+   "ignored",
+   "manipulated"
+  ],
+  "correctIndex": 4,
+  "topicId": "vocab"
+ },
+ {
+  "id": 24,
+  "question": "There is a growing consensus among the executive committee that the health initiative must be completely ----.",
+  "options": [
+   "sustained",
+   "overhauled",
+   "praised",
+   "neglected",
+   "preserved"
+  ],
+  "correctIndex": 1,
+  "topicId": "vocab"
+ },
+ {
+  "id": 25,
+  "question": "The city council announced that the health initiative will be ---- to the public next month.",
+  "options": [
+   "hidden",
+   "banned",
+   "concealed",
+   "unveiled",
+   "restricted"
+  ],
+  "correctIndex": 3,
+  "topicId": "vocab"
+ },
+ {
+  "id": 26,
+  "question": "The tech company has decided to ---- the new economic policy despite heavy criticism.",
+  "options": [
+   "abandon",
+   "complicate",
+   "hesitate",
+   "ignore",
+   "implement"
+  ],
+  "correctIndex": 4,
+  "topicId": "vocab"
+ },
+ {
+  "id": 27,
+  "question": "Recent studies by the executive committee have ---- that the public transport system is more complex than previously thought.",
+  "options": [
+   "demonstrated",
+   "denied",
+   "forgotten",
+   "fabricated",
+   "concealed"
+  ],
+  "correctIndex": 0,
+  "topicId": "vocab"
+ },
+ {
+  "id": 28,
+  "question": "In order to ---- the negative effects of the cybersecurity framework, the scientific community must take immediate action.",
+  "options": [
+   "praise",
+   "mitigate",
+   "overlook",
+   "worsen",
+   "accelerate"
+  ],
+  "correctIndex": 1,
+  "topicId": "vocab"
+ },
+ {
+  "id": 29,
+  "question": "The sudden ---- of the parliament caused widespread panic regarding the security protocol.",
+  "options": [
+   "stagnation",
+   "recovery",
+   "expansion",
+   "collapse",
+   "emergence"
+  ],
+  "correctIndex": 3,
+  "topicId": "vocab"
+ },
+ {
+  "id": 30,
+  "question": "It is crucial for the tech company to remain ---- when evaluating the economic policy.",
+  "options": [
+   "ignorant",
+   "hostile",
+   "vulnerable",
+   "biased",
+   "impartial"
+  ],
+  "correctIndex": 4,
+  "topicId": "vocab"
+ },
+ {
+  "id": 31,
+  "question": "The organization successfully managed to ---- the challenges associated with the digital transformation strategy.",
+  "options": [
+   "succumb",
+   "overcome",
+   "multiply",
+   "avoid",
+   "create"
+  ],
+  "correctIndex": 1,
+  "topicId": "vocab"
+ },
+ {
+  "id": 32,
+  "question": "Due to unforeseen issues with the research group, the housing market had to be ---- until next year.",
+  "options": [
+   "maintained",
+   "revealed",
+   "accelerated",
+   "promoted",
+   "postponed"
+  ],
+  "correctIndex": 4,
+  "topicId": "vocab"
+ },
+ {
+  "id": 33,
+  "question": "The latest global coalition is specifically designed to ---- the overall efficiency of the vaccine distribution plan.",
+  "options": [
+   "harm",
+   "diminish",
+   "restrict",
+   "enhance",
+   "confuse"
+  ],
+  "correctIndex": 3,
+  "topicId": "vocab"
+ },
+ {
+  "id": 34,
+  "question": "Several proposals by the executive committee were completely ---- during the debate over the urban development.",
+  "options": [
+   "discovered",
+   "preserved",
+   "analyzed",
+   "rejected",
+   "constructed"
+  ],
+  "correctIndex": 3,
+  "topicId": "vocab"
+ },
+ {
+  "id": 35,
+  "question": "The research group was widely ---- for its highly innovative approach to the marketing strategy.",
+  "options": [
+   "mocked",
+   "praised",
+   "condemned",
+   "rejected",
+   "ignored"
+  ],
+  "correctIndex": 1,
+  "topicId": "vocab"
+ },
+ {
+  "id": 36,
+  "question": "Unless the parliament takes steps to protect the marketing strategy, the situation will ---- rapidly.",
+  "options": [
+   "stabilize",
+   "flourish",
+   "deteriorate",
+   "improve",
+   "recover"
+  ],
+  "correctIndex": 2,
+  "topicId": "vocab"
+ },
+ {
+  "id": 37,
+  "question": "The new regulations imposed by the global coalition are heavily ---- on the success of the infrastructure project.",
+  "options": [
+   "dependent",
+   "immune",
+   "resistant",
+   "hostile",
+   "unrelated"
+  ],
+  "correctIndex": 0,
+  "topicId": "vocab"
+ },
+ {
+  "id": 38,
+  "question": "By the time the healthcare provider intervenes, the supply chain ---- irreversible damage.",
+  "options": [
+   "to suffer",
+   "had suffered",
+   "will have suffered",
+   "is suffering",
+   "suffers"
+  ],
+  "correctIndex": 2,
+  "topicId": "tenses"
+ },
+ {
+  "id": 39,
+  "question": "The university senate argued that the digital transformation strategy is too ---- to be resolved quickly.",
+  "options": [
+   "irrelevant",
+   "simple",
+   "complex",
+   "trivial",
+   "straightforward"
+  ],
+  "correctIndex": 2,
+  "topicId": "vocab"
+ },
+ {
+  "id": 40,
+  "question": "Researchers at the advisory board are trying to find out how the technological system ---- to environmental changes.",
+  "options": [
+   "fails",
+   "ignores",
+   "destroys",
+   "forces",
+   "adapts"
+  ],
+  "correctIndex": 4,
+  "topicId": "vocab"
+ },
+ {
+  "id": 41,
+  "question": "The primary goal of the government is to ensure that the social welfare program remains completely ----.",
+  "options": [
+   "contaminated",
+   "shattered",
+   "vulnerable",
+   "intact",
+   "exposed"
+  ],
+  "correctIndex": 3,
+  "topicId": "vocab"
+ },
+ {
+  "id": 42,
+  "question": "The investment firm has allocated a massive budget to ---- the development of the marketing strategy.",
+  "options": [
+   "accelerate",
+   "delay",
+   "hinder",
+   "obscure",
+   "forbid"
+  ],
+  "correctIndex": 0,
+  "topicId": "vocab"
+ },
+ {
+  "id": 43,
+  "question": "Despite the efforts of the tech company, the economic policy continues to ---- at an alarming rate.",
+  "options": [
+   "succeed",
+   "expand",
+   "shrink",
+   "emerge",
+   "improve"
+  ],
+  "correctIndex": 2,
+  "topicId": "vocab"
+ },
+ {
+  "id": 44,
+  "question": "The global coalition warned that relying too much on the public transport system could be incredibly ----.",
+  "options": [
+   "secure",
+   "beneficial",
+   "hazardous",
+   "safe",
+   "lucrative"
+  ],
+  "correctIndex": 2,
+  "topicId": "vocab"
+ },
+ {
+  "id": 45,
+  "question": "According to the environmental agency, the most ---- factor in this crisis is the lack of proper social welfare program.",
+  "options": [
+   "obsolete",
+   "crucial",
+   "minor",
+   "redundant",
+   "insignificant"
+  ],
+  "correctIndex": 1,
+  "topicId": "vocab"
+ },
+ {
+  "id": 46,
+  "question": "The government was forced to ---- its original plans for the agricultural subsidy due to financial constraints.",
+  "options": [
+   "maintain",
+   "protect",
+   "alter",
+   "deny",
+   "enforce"
+  ],
+  "correctIndex": 2,
+  "topicId": "vocab"
+ },
+ {
+  "id": 47,
+  "question": "If the environmental agency had acted earlier, the collapse of the educational reform could have been ----.",
+  "options": [
+   "worsened",
+   "caused",
+   "accelerated",
+   "encouraged",
+   "prevented"
+  ],
+  "correctIndex": 4,
+  "topicId": "vocab"
+ },
+ {
+  "id": 48,
+  "question": "The regulatory commission is currently investigating whether the educational reform was intentionally ----.",
+  "options": [
+   "protected",
+   "manipulated",
+   "clarified",
+   "respected",
+   "ignored"
+  ],
+  "correctIndex": 1,
+  "topicId": "vocab"
+ },
+ {
+  "id": 49,
+  "question": "There is a growing consensus among the committee that the economic policy must be completely ----.",
+  "options": [
+   "sustained",
+   "praised",
+   "preserved",
+   "overhauled",
+   "neglected"
+  ],
+  "correctIndex": 3,
+  "topicId": "vocab"
+ },
+ {
+  "id": 50,
+  "question": "The regulatory commission announced that the tax legislation will be ---- to the public next month.",
+  "options": [
+   "hidden",
+   "unveiled",
+   "concealed",
+   "restricted",
+   "banned"
+  ],
+  "correctIndex": 1,
+  "topicId": "vocab"
+ },
+ {
+  "id": 51,
+  "question": "The university senate has decided to ---- the new vaccine distribution plan despite heavy criticism.",
+  "options": [
+   "ignore",
+   "abandon",
+   "implement",
+   "complicate",
+   "hesitate"
+  ],
+  "correctIndex": 2,
+  "topicId": "vocab"
+ },
+ {
+  "id": 52,
+  "question": "Recent studies by the research group have ---- that the housing market is more complex than previously thought.",
+  "options": [
+   "forgotten",
+   "denied",
+   "concealed",
+   "demonstrated",
+   "fabricated"
+  ],
+  "correctIndex": 3,
+  "topicId": "vocab"
+ },
+ {
+  "id": 53,
+  "question": "In order to ---- the negative effects of the infrastructure project, the organization must take immediate action.",
+  "options": [
+   "mitigate",
+   "accelerate",
+   "worsen",
+   "praise",
+   "overlook"
+  ],
+  "correctIndex": 0,
+  "topicId": "vocab"
+ },
+ {
+  "id": 54,
+  "question": "The sudden ---- of the executive committee caused widespread panic regarding the tax legislation.",
+  "options": [
+   "recovery",
+   "emergence",
+   "collapse",
+   "expansion",
+   "stagnation"
+  ],
+  "correctIndex": 2,
+  "topicId": "vocab"
+ },
+ {
+  "id": 55,
+  "question": "It is crucial for the organization to remain ---- when evaluating the security protocol.",
+  "options": [
+   "impartial",
+   "hostile",
+   "biased",
+   "vulnerable",
+   "ignorant"
+  ],
+  "correctIndex": 0,
+  "topicId": "vocab"
+ },
+ {
+  "id": 56,
+  "question": "The bipartisan committee successfully managed to ---- the challenges associated with the social welfare program.",
+  "options": [
+   "avoid",
+   "multiply",
+   "succumb",
+   "overcome",
+   "create"
+  ],
+  "correctIndex": 3,
+  "topicId": "vocab"
+ },
+ {
+  "id": 57,
+  "question": "Due to unforeseen issues with the committee, the cybersecurity framework had to be ---- until next year.",
+  "options": [
+   "promoted",
+   "maintained",
+   "revealed",
+   "accelerated",
+   "postponed"
+  ],
+  "correctIndex": 4,
+  "topicId": "vocab"
+ },
+ {
+  "id": 58,
+  "question": "The latest planning department is specifically designed to ---- the overall efficiency of the tax legislation.",
+  "options": [
+   "diminish",
+   "harm",
+   "enhance",
+   "confuse",
+   "restrict"
+  ],
+  "correctIndex": 2,
+  "topicId": "vocab"
+ },
+ {
+  "id": 59,
+  "question": "Several proposals by the task force were completely ---- during the debate over the supply chain.",
+  "options": [
+   "constructed",
+   "discovered",
+   "rejected",
+   "analyzed",
+   "preserved"
+  ],
+  "correctIndex": 2,
+  "topicId": "vocab"
+ },
+ {
+  "id": 60,
+  "question": "The task force was widely ---- for its highly innovative approach to the technological system.",
+  "options": [
+   "rejected",
+   "praised",
+   "condemned",
+   "ignored",
+   "mocked"
+  ],
+  "correctIndex": 1,
+  "topicId": "vocab"
+ },
+ {
+  "id": 61,
+  "question": "Unless the tech company takes steps to protect the artificial intelligence model, the situation will ---- rapidly.",
+  "options": [
+   "stabilize",
+   "improve",
+   "flourish",
+   "deteriorate",
+   "recover"
+  ],
+  "correctIndex": 3,
+  "topicId": "vocab"
+ },
+ {
+  "id": 62,
+  "question": "The new regulations imposed by the regulatory commission are heavily ---- on the success of the educational reform.",
+  "options": [
+   "dependent",
+   "resistant",
+   "hostile",
+   "immune",
+   "unrelated"
+  ],
+  "correctIndex": 0,
+  "topicId": "vocab"
+ },
+ {
+  "id": 63,
+  "question": "By the time the planning department intervenes, the cybersecurity framework ---- irreversible damage.",
+  "options": [
+   "to suffer",
+   "had suffered",
+   "suffers",
+   "will have suffered",
+   "is suffering"
+  ],
+  "correctIndex": 3,
+  "topicId": "tenses"
+ },
+ {
+  "id": 64,
+  "question": "The regulatory commission argued that the security protocol is too ---- to be resolved quickly.",
+  "options": [
+   "complex",
+   "trivial",
+   "simple",
+   "irrelevant",
+   "straightforward"
+  ],
+  "correctIndex": 0,
+  "topicId": "vocab"
+ },
+ {
+  "id": 65,
+  "question": "Researchers at the scientific community are trying to find out how the infrastructure project ---- to environmental changes.",
+  "options": [
+   "ignores",
+   "adapts",
+   "forces",
+   "destroys",
+   "fails"
+  ],
+  "correctIndex": 1,
+  "topicId": "vocab"
+ },
+ {
+  "id": 66,
+  "question": "The primary goal of the government is to ensure that the social welfare program remains completely ----.",
+  "options": [
+   "exposed",
+   "vulnerable",
+   "contaminated",
+   "shattered",
+   "intact"
+  ],
+  "correctIndex": 4,
+  "topicId": "vocab"
+ },
+ {
+  "id": 67,
+  "question": "The environmental agency has allocated a massive budget to ---- the development of the space exploration program.",
+  "options": [
+   "obscure",
+   "forbid",
+   "accelerate",
+   "hinder",
+   "delay"
+  ],
+  "correctIndex": 2,
+  "topicId": "vocab"
+ },
+ {
+  "id": 68,
+  "question": "Despite the efforts of the advisory board, the social welfare program continues to ---- at an alarming rate.",
+  "options": [
+   "succeed",
+   "emerge",
+   "improve",
+   "shrink",
+   "expand"
+  ],
+  "correctIndex": 3,
+  "topicId": "vocab"
+ },
+ {
+  "id": 69,
+  "question": "The financial institution warned that relying too much on the supply chain could be incredibly ----.",
+  "options": [
+   "lucrative",
+   "hazardous",
+   "beneficial",
+   "secure",
+   "safe"
+  ],
+  "correctIndex": 1,
+  "topicId": "vocab"
+ },
+ {
+  "id": 70,
+  "question": "According to the committee, the most ---- factor in this crisis is the lack of proper artificial intelligence model.",
+  "options": [
+   "insignificant",
+   "redundant",
+   "minor",
+   "obsolete",
+   "crucial"
+  ],
+  "correctIndex": 4,
+  "topicId": "vocab"
+ },
+ {
+  "id": 71,
+  "question": "The independent commission was forced to ---- its original plans for the artificial intelligence model due to financial constraints.",
+  "options": [
+   "enforce",
+   "deny",
+   "maintain",
+   "alter",
+   "protect"
+  ],
+  "correctIndex": 3,
+  "topicId": "vocab"
+ },
+ {
+  "id": 72,
+  "question": "If the international team had acted earlier, the collapse of the artificial intelligence model could have been ----.",
+  "options": [
+   "worsened",
+   "accelerated",
+   "encouraged",
+   "prevented",
+   "caused"
+  ],
+  "correctIndex": 3,
+  "topicId": "vocab"
+ },
+ {
+  "id": 73,
+  "question": "The advisory board is currently investigating whether the trade agreement was intentionally ----.",
+  "options": [
+   "ignored",
+   "protected",
+   "respected",
+   "manipulated",
+   "clarified"
+  ],
+  "correctIndex": 3,
+  "topicId": "vocab"
+ },
+ {
+  "id": 74,
+  "question": "There is a growing consensus among the task force that the wildlife conservation project must be completely ----.",
+  "options": [
+   "preserved",
+   "sustained",
+   "overhauled",
+   "neglected",
+   "praised"
+  ],
+  "correctIndex": 2,
+  "topicId": "vocab"
+ },
+ {
+  "id": 75,
+  "question": "The environmental agency announced that the housing market will be ---- to the public next month.",
+  "options": [
+   "banned",
+   "restricted",
+   "hidden",
+   "unveiled",
+   "concealed"
+  ],
+  "correctIndex": 3,
+  "topicId": "vocab"
+ },
+ {
+  "id": 76,
+  "question": "The organization has decided to ---- the new tax legislation despite heavy criticism.",
+  "options": [
+   "complicate",
+   "hesitate",
+   "ignore",
+   "implement",
+   "abandon"
+  ],
+  "correctIndex": 3,
+  "topicId": "vocab"
+ },
+ {
+  "id": 77,
+  "question": "Recent studies by the board of directors have ---- that the artificial intelligence model is more complex than previously thought.",
+  "options": [
+   "denied",
+   "demonstrated",
+   "fabricated",
+   "concealed",
+   "forgotten"
+  ],
+  "correctIndex": 1,
+  "topicId": "vocab"
+ },
+ {
+  "id": 78,
+  "question": "In order to ---- the negative effects of the health initiative, the financial institution must take immediate action.",
+  "options": [
+   "worsen",
+   "accelerate",
+   "overlook",
+   "mitigate",
+   "praise"
+  ],
+  "correctIndex": 3,
+  "topicId": "vocab"
+ },
+ {
+  "id": 79,
+  "question": "The sudden ---- of the research group caused widespread panic regarding the supply chain.",
+  "options": [
+   "recovery",
+   "emergence",
+   "collapse",
+   "expansion",
+   "stagnation"
+  ],
+  "correctIndex": 2,
+  "topicId": "vocab"
+ },
+ {
+  "id": 80,
+  "question": "It is crucial for the task force to remain ---- when evaluating the security protocol.",
+  "options": [
+   "impartial",
+   "biased",
+   "hostile",
+   "ignorant",
+   "vulnerable"
+  ],
+  "correctIndex": 0,
+  "topicId": "vocab"
+ },
+ {
+  "id": 81,
+  "question": "The independent commission successfully managed to ---- the challenges associated with the trade agreement.",
+  "options": [
+   "overcome",
+   "multiply",
+   "avoid",
+   "succumb",
+   "create"
+  ],
+  "correctIndex": 0,
+  "topicId": "vocab"
+ },
+ {
+  "id": 82,
+  "question": "Due to unforeseen issues with the university senate, the tax legislation had to be ---- until next year.",
+  "options": [
+   "revealed",
+   "promoted",
+   "maintained",
+   "postponed",
+   "accelerated"
+  ],
+  "correctIndex": 3,
+  "topicId": "vocab"
+ },
+ {
+  "id": 83,
+  "question": "The latest investment firm is specifically designed to ---- the overall efficiency of the public transport system.",
+  "options": [
+   "restrict",
+   "enhance",
+   "harm",
+   "confuse",
+   "diminish"
+  ],
+  "correctIndex": 1,
+  "topicId": "vocab"
+ },
+ {
+  "id": 84,
+  "question": "Several proposals by the committee were completely ---- during the debate over the renewable energy plan.",
+  "options": [
+   "discovered",
+   "analyzed",
+   "constructed",
+   "rejected",
+   "preserved"
+  ],
+  "correctIndex": 3,
+  "topicId": "vocab"
+ },
+ {
+  "id": 85,
+  "question": "The international team was widely ---- for its highly innovative approach to the public transport system.",
+  "options": [
+   "condemned",
+   "praised",
+   "mocked",
+   "rejected",
+   "ignored"
+  ],
+  "correctIndex": 1,
+  "topicId": "vocab"
+ },
+ {
+  "id": 86,
+  "question": "Unless the parliament takes steps to protect the technological system, the situation will ---- rapidly.",
+  "options": [
+   "stabilize",
+   "deteriorate",
+   "recover",
+   "flourish",
+   "improve"
+  ],
+  "correctIndex": 1,
+  "topicId": "vocab"
+ },
+ {
+  "id": 87,
+  "question": "The new regulations imposed by the advisory board are heavily ---- on the success of the trade agreement.",
+  "options": [
+   "resistant",
+   "immune",
+   "unrelated",
+   "hostile",
+   "dependent"
+  ],
+  "correctIndex": 4,
+  "topicId": "vocab"
+ },
+ {
+  "id": 88,
+  "question": "By the time the university senate intervenes, the renewable energy plan ---- irreversible damage.",
+  "options": [
+   "to suffer",
+   "had suffered",
+   "is suffering",
+   "suffers",
+   "will have suffered"
+  ],
+  "correctIndex": 4,
+  "topicId": "tenses"
+ },
+ {
+  "id": 89,
+  "question": "The university senate argued that the public transport system is too ---- to be resolved quickly.",
+  "options": [
+   "irrelevant",
+   "simple",
+   "trivial",
+   "complex",
+   "straightforward"
+  ],
+  "correctIndex": 3,
+  "topicId": "vocab"
+ },
+ {
+  "id": 90,
+  "question": "Researchers at the tech company are trying to find out how the social welfare program ---- to environmental changes.",
+  "options": [
+   "forces",
+   "adapts",
+   "fails",
+   "destroys",
+   "ignores"
+  ],
+  "correctIndex": 1,
+  "topicId": "vocab"
+ },
+ {
+  "id": 91,
+  "question": "The primary goal of the tech company is to ensure that the agricultural subsidy remains completely ----.",
+  "options": [
+   "contaminated",
+   "exposed",
+   "vulnerable",
+   "intact",
+   "shattered"
+  ],
+  "correctIndex": 3,
+  "topicId": "vocab"
+ },
+ {
+  "id": 92,
+  "question": "The healthcare provider has allocated a massive budget to ---- the development of the environmental regulation.",
+  "options": [
+   "delay",
+   "hinder",
+   "obscure",
+   "forbid",
+   "accelerate"
+  ],
+  "correctIndex": 4,
+  "topicId": "vocab"
+ },
+ {
+  "id": 93,
+  "question": "Despite the efforts of the organization, the urban development continues to ---- at an alarming rate.",
+  "options": [
+   "succeed",
+   "emerge",
+   "expand",
+   "improve",
+   "shrink"
+  ],
+  "correctIndex": 4,
+  "topicId": "vocab"
+ },
+ {
+  "id": 94,
+  "question": "The university senate warned that relying too much on the renewable energy plan could be incredibly ----.",
+  "options": [
+   "beneficial",
+   "hazardous",
+   "secure",
+   "lucrative",
+   "safe"
+  ],
+  "correctIndex": 1,
+  "topicId": "vocab"
+ },
+ {
+  "id": 95,
+  "question": "According to the tech company, the most ---- factor in this crisis is the lack of proper security protocol.",
+  "options": [
+   "crucial",
+   "minor",
+   "obsolete",
+   "insignificant",
+   "redundant"
+  ],
+  "correctIndex": 0,
+  "topicId": "vocab"
+ },
+ {
+  "id": 96,
+  "question": "The planning department was forced to ---- its original plans for the waste management system due to financial constraints.",
+  "options": [
+   "alter",
+   "enforce",
+   "maintain",
+   "deny",
+   "protect"
+  ],
+  "correctIndex": 0,
+  "topicId": "vocab"
+ },
+ {
+  "id": 97,
+  "question": "If the university senate had acted earlier, the collapse of the public transport system could have been ----.",
+  "options": [
+   "encouraged",
+   "worsened",
+   "accelerated",
+   "caused",
+   "prevented"
+  ],
+  "correctIndex": 4,
+  "topicId": "vocab"
+ },
+ {
+  "id": 98,
+  "question": "The regulatory commission is currently investigating whether the artificial intelligence model was intentionally ----.",
+  "options": [
+   "clarified",
+   "protected",
+   "respected",
+   "ignored",
+   "manipulated"
+  ],
+  "correctIndex": 4,
+  "topicId": "vocab"
+ },
+ {
+  "id": 99,
+  "question": "There is a growing consensus among the bipartisan committee that the urban development must be completely ----.",
+  "options": [
+   "neglected",
+   "sustained",
+   "praised",
+   "overhauled",
+   "preserved"
+  ],
+  "correctIndex": 3,
+  "topicId": "vocab"
+ },
+ {
+  "id": 100,
+  "question": "The executive committee announced that the trade agreement will be ---- to the public next month.",
+  "options": [
+   "restricted",
+   "hidden",
+   "unveiled",
+   "concealed",
+   "banned"
+  ],
+  "correctIndex": 2,
+  "topicId": "vocab"
+ },
+ {
+  "id": 101,
+  "question": "The city council has decided to ---- the new health initiative despite heavy criticism.",
+  "options": [
+   "complicate",
+   "implement",
+   "abandon",
+   "ignore",
+   "hesitate"
+  ],
+  "correctIndex": 1,
+  "topicId": "vocab"
+ },
+ {
+  "id": 102,
+  "question": "Recent studies by the regulatory commission have ---- that the tax legislation is more complex than previously thought.",
+  "options": [
+   "forgotten",
+   "denied",
+   "demonstrated",
+   "fabricated",
+   "concealed"
+  ],
+  "correctIndex": 2,
+  "topicId": "vocab"
+ },
+ {
+  "id": 103,
+  "question": "In order to ---- the negative effects of the waste management system, the healthcare provider must take immediate action.",
+  "options": [
+   "overlook",
+   "praise",
+   "mitigate",
+   "worsen",
+   "accelerate"
+  ],
+  "correctIndex": 2,
+  "topicId": "vocab"
+ },
+ {
+  "id": 104,
+  "question": "The sudden ---- of the tech company caused widespread panic regarding the vaccine distribution plan.",
+  "options": [
+   "recovery",
+   "stagnation",
+   "expansion",
+   "emergence",
+   "collapse"
+  ],
+  "correctIndex": 4,
+  "topicId": "vocab"
+ },
+ {
+  "id": 105,
+  "question": "It is crucial for the healthcare provider to remain ---- when evaluating the housing market.",
+  "options": [
+   "hostile",
+   "biased",
+   "impartial",
+   "ignorant",
+   "vulnerable"
+  ],
+  "correctIndex": 2,
+  "topicId": "vocab"
+ },
+ {
+  "id": 106,
+  "question": "The regulatory commission successfully managed to ---- the challenges associated with the waste management system.",
+  "options": [
+   "avoid",
+   "multiply",
+   "succumb",
+   "overcome",
+   "create"
+  ],
+  "correctIndex": 3,
+  "topicId": "vocab"
+ },
+ {
+  "id": 107,
+  "question": "Due to unforeseen issues with the investment firm, the waste management system had to be ---- until next year.",
+  "options": [
+   "promoted",
+   "accelerated",
+   "postponed",
+   "revealed",
+   "maintained"
+  ],
+  "correctIndex": 2,
+  "topicId": "vocab"
+ },
+ {
+  "id": 108,
+  "question": "The latest research group is specifically designed to ---- the overall efficiency of the marketing strategy.",
+  "options": [
+   "confuse",
+   "restrict",
+   "diminish",
+   "harm",
+   "enhance"
+  ],
+  "correctIndex": 4,
+  "topicId": "vocab"
+ },
+ {
+  "id": 109,
+  "question": "Several proposals by the local authority were completely ---- during the debate over the space exploration program.",
+  "options": [
+   "analyzed",
+   "discovered",
+   "preserved",
+   "constructed",
+   "rejected"
+  ],
+  "correctIndex": 4,
+  "topicId": "vocab"
+ },
+ {
+  "id": 110,
+  "question": "The healthcare provider was widely ---- for its highly innovative approach to the tax legislation.",
+  "options": [
+   "condemned",
+   "rejected",
+   "praised",
+   "ignored",
+   "mocked"
+  ],
+  "correctIndex": 2,
+  "topicId": "vocab"
+ },
+ {
+  "id": 111,
+  "question": "Unless the tech company takes steps to protect the educational reform, the situation will ---- rapidly.",
+  "options": [
+   "flourish",
+   "deteriorate",
+   "stabilize",
+   "improve",
+   "recover"
+  ],
+  "correctIndex": 1,
+  "topicId": "vocab"
+ },
+ {
+  "id": 112,
+  "question": "The new regulations imposed by the parliament are heavily ---- on the success of the waste management system.",
+  "options": [
+   "unrelated",
+   "hostile",
+   "dependent",
+   "resistant",
+   "immune"
+  ],
+  "correctIndex": 2,
+  "topicId": "vocab"
+ },
+ {
+  "id": 113,
+  "question": "By the time the parliament intervenes, the stock exchange ---- irreversible damage.",
+  "options": [
+   "will have suffered",
+   "to suffer",
+   "suffers",
+   "had suffered",
+   "is suffering"
+  ],
+  "correctIndex": 0,
+  "topicId": "tenses"
+ },
+ {
+  "id": 114,
+  "question": "The management team argued that the wildlife conservation project is too ---- to be resolved quickly.",
+  "options": [
+   "simple",
+   "irrelevant",
+   "trivial",
+   "straightforward",
+   "complex"
+  ],
+  "correctIndex": 4,
+  "topicId": "vocab"
+ },
+ {
+  "id": 115,
+  "question": "Researchers at the financial institution are trying to find out how the housing market ---- to environmental changes.",
+  "options": [
+   "destroys",
+   "fails",
+   "adapts",
+   "ignores",
+   "forces"
+  ],
+  "correctIndex": 2,
+  "topicId": "vocab"
+ },
+ {
+  "id": 116,
+  "question": "The primary goal of the committee is to ensure that the health initiative remains completely ----.",
+  "options": [
+   "exposed",
+   "contaminated",
+   "intact",
+   "vulnerable",
+   "shattered"
+  ],
+  "correctIndex": 2,
+  "topicId": "vocab"
+ },
+ {
+  "id": 117,
+  "question": "The independent commission has allocated a massive budget to ---- the development of the wildlife conservation project.",
+  "options": [
+   "delay",
+   "accelerate",
+   "forbid",
+   "obscure",
+   "hinder"
+  ],
+  "correctIndex": 1,
+  "topicId": "vocab"
+ },
+ {
+  "id": 118,
+  "question": "Despite the efforts of the research group, the waste management system continues to ---- at an alarming rate.",
+  "options": [
+   "improve",
+   "emerge",
+   "expand",
+   "shrink",
+   "succeed"
+  ],
+  "correctIndex": 3,
+  "topicId": "vocab"
+ },
+ {
+  "id": 119,
+  "question": "The executive committee warned that relying too much on the environmental regulation could be incredibly ----.",
+  "options": [
+   "beneficial",
+   "secure",
+   "safe",
+   "hazardous",
+   "lucrative"
+  ],
+  "correctIndex": 3,
+  "topicId": "vocab"
+ },
+ {
+  "id": 120,
+  "question": "According to the tech company, the most ---- factor in this crisis is the lack of proper urban development.",
+  "options": [
+   "crucial",
+   "obsolete",
+   "insignificant",
+   "redundant",
+   "minor"
+  ],
+  "correctIndex": 0,
+  "topicId": "vocab"
+ },
+ {
+  "id": 121,
+  "question": "The advisory board was forced to ---- its original plans for the renewable energy plan due to financial constraints.",
+  "options": [
+   "maintain",
+   "alter",
+   "enforce",
+   "deny",
+   "protect"
+  ],
+  "correctIndex": 1,
+  "topicId": "vocab"
+ },
+ {
+  "id": 122,
+  "question": "If the independent commission had acted earlier, the collapse of the wildlife conservation project could have been ----.",
+  "options": [
+   "accelerated",
+   "prevented",
+   "encouraged",
+   "worsened",
+   "caused"
+  ],
+  "correctIndex": 1,
+  "topicId": "vocab"
+ },
+ {
+  "id": 123,
+  "question": "The financial institution is currently investigating whether the infrastructure project was intentionally ----.",
+  "options": [
+   "manipulated",
+   "respected",
+   "protected",
+   "ignored",
+   "clarified"
+  ],
+  "correctIndex": 0,
+  "topicId": "vocab"
+ },
+ {
+  "id": 124,
+  "question": "There is a growing consensus among the regulatory commission that the environmental regulation must be completely ----.",
+  "options": [
+   "overhauled",
+   "preserved",
+   "neglected",
+   "praised",
+   "sustained"
+  ],
+  "correctIndex": 0,
+  "topicId": "vocab"
+ },
+ {
+  "id": 125,
+  "question": "The university senate announced that the infrastructure project will be ---- to the public next month.",
+  "options": [
+   "restricted",
+   "banned",
+   "unveiled",
+   "hidden",
+   "concealed"
+  ],
+  "correctIndex": 2,
+  "topicId": "vocab"
+ },
+ {
+  "id": 126,
+  "question": "The international team has decided to ---- the new tax legislation despite heavy criticism.",
+  "options": [
+   "complicate",
+   "hesitate",
+   "abandon",
+   "implement",
+   "ignore"
+  ],
+  "correctIndex": 3,
+  "topicId": "vocab"
+ },
+ {
+  "id": 127,
+  "question": "Recent studies by the scientific community have ---- that the housing market is more complex than previously thought.",
+  "options": [
+   "forgotten",
+   "concealed",
+   "fabricated",
+   "denied",
+   "demonstrated"
+  ],
+  "correctIndex": 4,
+  "topicId": "vocab"
+ },
+ {
+  "id": 128,
+  "question": "In order to ---- the negative effects of the tax legislation, the local authority must take immediate action.",
+  "options": [
+   "mitigate",
+   "worsen",
+   "accelerate",
+   "praise",
+   "overlook"
+  ],
+  "correctIndex": 0,
+  "topicId": "vocab"
+ },
+ {
+  "id": 129,
+  "question": "The sudden ---- of the government caused widespread panic regarding the social welfare program.",
+  "options": [
+   "stagnation",
+   "emergence",
+   "recovery",
+   "expansion",
+   "collapse"
+  ],
+  "correctIndex": 4,
+  "topicId": "vocab"
+ },
+ {
+  "id": 130,
+  "question": "It is crucial for the government to remain ---- when evaluating the waste management system.",
+  "options": [
+   "ignorant",
+   "biased",
+   "hostile",
+   "impartial",
+   "vulnerable"
+  ],
+  "correctIndex": 3,
+  "topicId": "vocab"
+ },
+ {
+  "id": 131,
+  "question": "The government successfully managed to ---- the challenges associated with the economic policy.",
+  "options": [
+   "avoid",
+   "overcome",
+   "create",
+   "succumb",
+   "multiply"
+  ],
+  "correctIndex": 1,
+  "topicId": "vocab"
+ },
+ {
+  "id": 132,
+  "question": "Due to unforeseen issues with the board of directors, the cybersecurity framework had to be ---- until next year.",
+  "options": [
+   "accelerated",
+   "promoted",
+   "maintained",
+   "postponed",
+   "revealed"
+  ],
+  "correctIndex": 3,
+  "topicId": "vocab"
+ },
+ {
+  "id": 133,
+  "question": "The latest environmental agency is specifically designed to ---- the overall efficiency of the cybersecurity framework.",
+  "options": [
+   "restrict",
+   "diminish",
+   "enhance",
+   "harm",
+   "confuse"
+  ],
+  "correctIndex": 2,
+  "topicId": "vocab"
+ },
+ {
+  "id": 134,
+  "question": "Several proposals by the global coalition were completely ---- during the debate over the trade agreement.",
+  "options": [
+   "constructed",
+   "preserved",
+   "analyzed",
+   "rejected",
+   "discovered"
+  ],
+  "correctIndex": 3,
+  "topicId": "vocab"
+ },
+ {
+  "id": 135,
+  "question": "The regulatory commission was widely ---- for its highly innovative approach to the tax legislation.",
+  "options": [
+   "praised",
+   "ignored",
+   "rejected",
+   "condemned",
+   "mocked"
+  ],
+  "correctIndex": 0,
+  "topicId": "vocab"
+ },
+ {
+  "id": 136,
+  "question": "Unless the task force takes steps to protect the technological system, the situation will ---- rapidly.",
+  "options": [
+   "flourish",
+   "recover",
+   "improve",
+   "stabilize",
+   "deteriorate"
+  ],
+  "correctIndex": 4,
+  "topicId": "vocab"
+ },
+ {
+  "id": 137,
+  "question": "The new regulations imposed by the environmental agency are heavily ---- on the success of the technological system.",
+  "options": [
+   "immune",
+   "dependent",
+   "resistant",
+   "unrelated",
+   "hostile"
+  ],
+  "correctIndex": 1,
+  "topicId": "vocab"
+ },
+ {
+  "id": 138,
+  "question": "By the time the management team intervenes, the security protocol ---- irreversible damage.",
+  "options": [
+   "suffers",
+   "will have suffered",
+   "is suffering",
+   "to suffer",
+   "had suffered"
+  ],
+  "correctIndex": 1,
+  "topicId": "tenses"
+ },
+ {
+  "id": 139,
+  "question": "The tech company argued that the cybersecurity framework is too ---- to be resolved quickly.",
+  "options": [
+   "trivial",
+   "irrelevant",
+   "straightforward",
+   "simple",
+   "complex"
+  ],
+  "correctIndex": 4,
+  "topicId": "vocab"
+ },
+ {
+  "id": 140,
+  "question": "Researchers at the board of directors are trying to find out how the space exploration program ---- to environmental changes.",
+  "options": [
+   "fails",
+   "ignores",
+   "forces",
+   "destroys",
+   "adapts"
+  ],
+  "correctIndex": 4,
+  "topicId": "vocab"
+ },
+ {
+  "id": 141,
+  "question": "The primary goal of the financial institution is to ensure that the agricultural subsidy remains completely ----.",
+  "options": [
+   "contaminated",
+   "shattered",
+   "vulnerable",
+   "intact",
+   "exposed"
+  ],
+  "correctIndex": 3,
+  "topicId": "vocab"
+ },
+ {
+  "id": 142,
+  "question": "The parliament has allocated a massive budget to ---- the development of the infrastructure project.",
+  "options": [
+   "delay",
+   "forbid",
+   "hinder",
+   "obscure",
+   "accelerate"
+  ],
+  "correctIndex": 4,
+  "topicId": "vocab"
+ },
+ {
+  "id": 143,
+  "question": "Despite the efforts of the investment firm, the environmental regulation continues to ---- at an alarming rate.",
+  "options": [
+   "shrink",
+   "expand",
+   "improve",
+   "succeed",
+   "emerge"
+  ],
+  "correctIndex": 0,
+  "topicId": "vocab"
+ },
+ {
+  "id": 144,
+  "question": "The healthcare provider warned that relying too much on the tax legislation could be incredibly ----.",
+  "options": [
+   "hazardous",
+   "safe",
+   "lucrative",
+   "secure",
+   "beneficial"
+  ],
+  "correctIndex": 0,
+  "topicId": "vocab"
+ },
+ {
+  "id": 145,
+  "question": "According to the healthcare provider, the most ---- factor in this crisis is the lack of proper vaccine distribution plan.",
+  "options": [
+   "minor",
+   "insignificant",
+   "obsolete",
+   "crucial",
+   "redundant"
+  ],
+  "correctIndex": 3,
+  "topicId": "vocab"
+ },
+ {
+  "id": 146,
+  "question": "The government was forced to ---- its original plans for the health initiative due to financial constraints.",
+  "options": [
+   "enforce",
+   "protect",
+   "maintain",
+   "alter",
+   "deny"
+  ],
+  "correctIndex": 3,
+  "topicId": "vocab"
+ },
+ {
+  "id": 147,
+  "question": "If the financial institution had acted earlier, the collapse of the marketing strategy could have been ----.",
+  "options": [
+   "prevented",
+   "encouraged",
+   "caused",
+   "worsened",
+   "accelerated"
+  ],
+  "correctIndex": 0,
+  "topicId": "vocab"
+ },
+ {
+  "id": 148,
+  "question": "The committee is currently investigating whether the renewable energy plan was intentionally ----.",
+  "options": [
+   "clarified",
+   "protected",
+   "respected",
+   "manipulated",
+   "ignored"
+  ],
+  "correctIndex": 3,
+  "topicId": "vocab"
+ },
+ {
+  "id": 149,
+  "question": "There is a growing consensus among the bipartisan committee that the cybersecurity framework must be completely ----.",
+  "options": [
+   "praised",
+   "sustained",
+   "overhauled",
+   "preserved",
+   "neglected"
+  ],
+  "correctIndex": 2,
+  "topicId": "vocab"
+ },
+ {
+  "id": 150,
+  "question": "The tech company announced that the urban development will be ---- to the public next month.",
+  "options": [
+   "unveiled",
+   "banned",
+   "concealed",
+   "restricted",
+   "hidden"
+  ],
+  "correctIndex": 0,
+  "topicId": "vocab"
+ },
+ {
+  "id": 151,
+  "question": "The task force has decided to ---- the new digital transformation strategy despite heavy criticism.",
+  "options": [
+   "abandon",
+   "implement",
+   "hesitate",
+   "complicate",
+   "ignore"
+  ],
+  "correctIndex": 1,
+  "topicId": "vocab"
+ },
+ {
+  "id": 152,
+  "question": "Recent studies by the environmental agency have ---- that the security protocol is more complex than previously thought.",
+  "options": [
+   "demonstrated",
+   "fabricated",
+   "concealed",
+   "forgotten",
+   "denied"
+  ],
+  "correctIndex": 0,
+  "topicId": "vocab"
+ },
+ {
+  "id": 153,
+  "question": "In order to ---- the negative effects of the economic policy, the bipartisan committee must take immediate action.",
+  "options": [
+   "overlook",
+   "worsen",
+   "praise",
+   "accelerate",
+   "mitigate"
+  ],
+  "correctIndex": 4,
+  "topicId": "vocab"
+ },
+ {
+  "id": 154,
+  "question": "The sudden ---- of the tech company caused widespread panic regarding the vaccine distribution plan.",
+  "options": [
+   "collapse",
+   "emergence",
+   "stagnation",
+   "expansion",
+   "recovery"
+  ],
+  "correctIndex": 0,
+  "topicId": "vocab"
+ },
+ {
+  "id": 155,
+  "question": "It is crucial for the regulatory commission to remain ---- when evaluating the cybersecurity framework.",
+  "options": [
+   "impartial",
+   "vulnerable",
+   "biased",
+   "hostile",
+   "ignorant"
+  ],
+  "correctIndex": 0,
+  "topicId": "vocab"
+ },
+ {
+  "id": 156,
+  "question": "The investment firm successfully managed to ---- the challenges associated with the public transport system.",
+  "options": [
+   "multiply",
+   "avoid",
+   "create",
+   "succumb",
+   "overcome"
+  ],
+  "correctIndex": 4,
+  "topicId": "vocab"
+ },
+ {
+  "id": 157,
+  "question": "Due to unforeseen issues with the planning department, the trade agreement had to be ---- until next year.",
+  "options": [
+   "revealed",
+   "postponed",
+   "promoted",
+   "accelerated",
+   "maintained"
+  ],
+  "correctIndex": 1,
+  "topicId": "vocab"
+ },
+ {
+  "id": 158,
+  "question": "The latest committee is specifically designed to ---- the overall efficiency of the tax legislation.",
+  "options": [
+   "enhance",
+   "harm",
+   "diminish",
+   "restrict",
+   "confuse"
+  ],
+  "correctIndex": 0,
+  "topicId": "vocab"
+ },
+ {
+  "id": 159,
+  "question": "Several proposals by the international team were completely ---- during the debate over the housing market.",
+  "options": [
+   "discovered",
+   "rejected",
+   "preserved",
+   "analyzed",
+   "constructed"
+  ],
+  "correctIndex": 1,
+  "topicId": "vocab"
+ },
+ {
+  "id": 160,
+  "question": "The task force was widely ---- for its highly innovative approach to the social welfare program.",
+  "options": [
+   "praised",
+   "mocked",
+   "condemned",
+   "rejected",
+   "ignored"
+  ],
+  "correctIndex": 0,
+  "topicId": "vocab"
+ },
+ {
+  "id": 161,
+  "question": "Unless the city council takes steps to protect the security protocol, the situation will ---- rapidly.",
+  "options": [
+   "deteriorate",
+   "improve",
+   "stabilize",
+   "flourish",
+   "recover"
+  ],
+  "correctIndex": 0,
+  "topicId": "vocab"
+ },
+ {
+  "id": 162,
+  "question": "The new regulations imposed by the city council are heavily ---- on the success of the artificial intelligence model.",
+  "options": [
+   "resistant",
+   "hostile",
+   "immune",
+   "dependent",
+   "unrelated"
+  ],
+  "correctIndex": 3,
+  "topicId": "vocab"
+ },
+ {
+  "id": 163,
+  "question": "By the time the task force intervenes, the housing market ---- irreversible damage.",
+  "options": [
+   "is suffering",
+   "will have suffered",
+   "to suffer",
+   "suffers",
+   "had suffered"
+  ],
+  "correctIndex": 1,
+  "topicId": "tenses"
+ },
+ {
+  "id": 164,
+  "question": "The bipartisan committee argued that the health initiative is too ---- to be resolved quickly.",
+  "options": [
+   "trivial",
+   "irrelevant",
+   "complex",
+   "simple",
+   "straightforward"
+  ],
+  "correctIndex": 2,
+  "topicId": "vocab"
+ },
+ {
+  "id": 165,
+  "question": "Researchers at the city council are trying to find out how the tax legislation ---- to environmental changes.",
+  "options": [
+   "adapts",
+   "forces",
+   "ignores",
+   "fails",
+   "destroys"
+  ],
+  "correctIndex": 0,
+  "topicId": "vocab"
+ },
+ {
+  "id": 166,
+  "question": "The primary goal of the parliament is to ensure that the waste management system remains completely ----.",
+  "options": [
+   "vulnerable",
+   "shattered",
+   "contaminated",
+   "exposed",
+   "intact"
+  ],
+  "correctIndex": 4,
+  "topicId": "vocab"
+ },
+ {
+  "id": 167,
+  "question": "The investment firm has allocated a massive budget to ---- the development of the wildlife conservation project.",
+  "options": [
+   "accelerate",
+   "delay",
+   "forbid",
+   "obscure",
+   "hinder"
+  ],
+  "correctIndex": 0,
+  "topicId": "vocab"
+ },
+ {
+  "id": 168,
+  "question": "Despite the efforts of the task force, the tax legislation continues to ---- at an alarming rate.",
+  "options": [
+   "succeed",
+   "emerge",
+   "shrink",
+   "improve",
+   "expand"
+  ],
+  "correctIndex": 2,
+  "topicId": "vocab"
+ },
+ {
+  "id": 169,
+  "question": "The organization warned that relying too much on the wildlife conservation project could be incredibly ----.",
+  "options": [
+   "lucrative",
+   "beneficial",
+   "secure",
+   "safe",
+   "hazardous"
+  ],
+  "correctIndex": 4,
+  "topicId": "vocab"
+ },
+ {
+  "id": 170,
+  "question": "According to the task force, the most ---- factor in this crisis is the lack of proper infrastructure project.",
+  "options": [
+   "redundant",
+   "obsolete",
+   "insignificant",
+   "crucial",
+   "minor"
+  ],
+  "correctIndex": 3,
+  "topicId": "vocab"
+ },
+ {
+  "id": 171,
+  "question": "The independent commission was forced to ---- its original plans for the public transport system due to financial constraints.",
+  "options": [
+   "enforce",
+   "alter",
+   "deny",
+   "maintain",
+   "protect"
+  ],
+  "correctIndex": 1,
+  "topicId": "vocab"
+ },
+ {
+  "id": 172,
+  "question": "If the committee had acted earlier, the collapse of the educational reform could have been ----.",
+  "options": [
+   "accelerated",
+   "caused",
+   "worsened",
+   "prevented",
+   "encouraged"
+  ],
+  "correctIndex": 3,
+  "topicId": "vocab"
+ },
+ {
+  "id": 173,
+  "question": "The committee is currently investigating whether the health initiative was intentionally ----.",
+  "options": [
+   "ignored",
+   "clarified",
+   "protected",
+   "manipulated",
+   "respected"
+  ],
+  "correctIndex": 3,
+  "topicId": "vocab"
+ },
+ {
+  "id": 174,
+  "question": "There is a growing consensus among the government that the wildlife conservation project must be completely ----.",
+  "options": [
+   "preserved",
+   "sustained",
+   "praised",
+   "neglected",
+   "overhauled"
+  ],
+  "correctIndex": 4,
+  "topicId": "vocab"
+ },
+ {
+  "id": 175,
+  "question": "The tech company announced that the agricultural subsidy will be ---- to the public next month.",
+  "options": [
+   "hidden",
+   "banned",
+   "unveiled",
+   "concealed",
+   "restricted"
+  ],
+  "correctIndex": 2,
+  "topicId": "vocab"
+ },
+ {
+  "id": 176,
+  "question": "The committee has decided to ---- the new waste management system despite heavy criticism.",
+  "options": [
+   "ignore",
+   "hesitate",
+   "implement",
+   "complicate",
+   "abandon"
+  ],
+  "correctIndex": 2,
+  "topicId": "vocab"
+ },
+ {
+  "id": 177,
+  "question": "Recent studies by the financial institution have ---- that the infrastructure project is more complex than previously thought.",
+  "options": [
+   "forgotten",
+   "concealed",
+   "denied",
+   "demonstrated",
+   "fabricated"
+  ],
+  "correctIndex": 3,
+  "topicId": "vocab"
+ },
+ {
+  "id": 178,
+  "question": "In order to ---- the negative effects of the stock exchange, the management team must take immediate action.",
+  "options": [
+   "overlook",
+   "praise",
+   "accelerate",
+   "worsen",
+   "mitigate"
+  ],
+  "correctIndex": 4,
+  "topicId": "vocab"
+ },
+ {
+  "id": 179,
+  "question": "The sudden ---- of the planning department caused widespread panic regarding the environmental regulation.",
+  "options": [
+   "recovery",
+   "collapse",
+   "stagnation",
+   "expansion",
+   "emergence"
+  ],
+  "correctIndex": 1,
+  "topicId": "vocab"
+ },
+ {
+  "id": 180,
+  "question": "It is crucial for the research group to remain ---- when evaluating the social welfare program.",
+  "options": [
+   "ignorant",
+   "hostile",
+   "vulnerable",
+   "biased",
+   "impartial"
+  ],
+  "correctIndex": 4,
+  "topicId": "vocab"
+ },
+ {
+  "id": 181,
+  "question": "The research group successfully managed to ---- the challenges associated with the public transport system.",
+  "options": [
+   "multiply",
+   "create",
+   "avoid",
+   "succumb",
+   "overcome"
+  ],
+  "correctIndex": 4,
+  "topicId": "vocab"
+ },
+ {
+  "id": 182,
+  "question": "Due to unforeseen issues with the tech company, the tax legislation had to be ---- until next year.",
+  "options": [
+   "postponed",
+   "revealed",
+   "maintained",
+   "promoted",
+   "accelerated"
+  ],
+  "correctIndex": 0,
+  "topicId": "vocab"
+ },
+ {
+  "id": 183,
+  "question": "The latest planning department is specifically designed to ---- the overall efficiency of the tax legislation.",
+  "options": [
+   "enhance",
+   "diminish",
+   "confuse",
+   "restrict",
+   "harm"
+  ],
+  "correctIndex": 0,
+  "topicId": "vocab"
+ },
+ {
+  "id": 184,
+  "question": "Several proposals by the organization were completely ---- during the debate over the housing market.",
+  "options": [
+   "analyzed",
+   "preserved",
+   "constructed",
+   "rejected",
+   "discovered"
+  ],
+  "correctIndex": 3,
+  "topicId": "vocab"
+ },
+ {
+  "id": 185,
+  "question": "The tech company was widely ---- for its highly innovative approach to the stock exchange.",
+  "options": [
+   "condemned",
+   "ignored",
+   "mocked",
+   "rejected",
+   "praised"
+  ],
+  "correctIndex": 4,
+  "topicId": "vocab"
+ },
+ {
+  "id": 186,
+  "question": "Unless the organization takes steps to protect the artificial intelligence model, the situation will ---- rapidly.",
+  "options": [
+   "stabilize",
+   "deteriorate",
+   "flourish",
+   "recover",
+   "improve"
+  ],
+  "correctIndex": 1,
+  "topicId": "vocab"
+ },
+ {
+  "id": 187,
+  "question": "The new regulations imposed by the university senate are heavily ---- on the success of the social welfare program.",
+  "options": [
+   "hostile",
+   "resistant",
+   "immune",
+   "dependent",
+   "unrelated"
+  ],
+  "correctIndex": 3,
+  "topicId": "vocab"
+ },
+ {
+  "id": 188,
+  "question": "By the time the healthcare provider intervenes, the educational reform ---- irreversible damage.",
+  "options": [
+   "had suffered",
+   "to suffer",
+   "is suffering",
+   "will have suffered",
+   "suffers"
+  ],
+  "correctIndex": 3,
+  "topicId": "tenses"
+ },
+ {
+  "id": 189,
+  "question": "The independent commission argued that the vaccine distribution plan is too ---- to be resolved quickly.",
+  "options": [
+   "straightforward",
+   "trivial",
+   "simple",
+   "irrelevant",
+   "complex"
+  ],
+  "correctIndex": 4,
+  "topicId": "vocab"
+ },
+ {
+  "id": 190,
+  "question": "Researchers at the planning department are trying to find out how the waste management system ---- to environmental changes.",
+  "options": [
+   "destroys",
+   "forces",
+   "ignores",
+   "adapts",
+   "fails"
+  ],
+  "correctIndex": 3,
+  "topicId": "vocab"
+ },
+ {
+  "id": 191,
+  "question": "The primary goal of the regulatory commission is to ensure that the vaccine distribution plan remains completely ----.",
+  "options": [
+   "intact",
+   "shattered",
+   "contaminated",
+   "exposed",
+   "vulnerable"
+  ],
+  "correctIndex": 0,
+  "topicId": "vocab"
+ },
+ {
+  "id": 192,
+  "question": "The independent commission has allocated a massive budget to ---- the development of the trade agreement.",
+  "options": [
+   "delay",
+   "forbid",
+   "obscure",
+   "hinder",
+   "accelerate"
+  ],
+  "correctIndex": 4,
+  "topicId": "vocab"
+ },
+ {
+  "id": 193,
+  "question": "Despite the efforts of the research group, the urban development continues to ---- at an alarming rate.",
+  "options": [
+   "expand",
+   "succeed",
+   "shrink",
+   "improve",
+   "emerge"
+  ],
+  "correctIndex": 2,
+  "topicId": "vocab"
+ },
+ {
+  "id": 194,
+  "question": "The university senate warned that relying too much on the space exploration program could be incredibly ----.",
+  "options": [
+   "lucrative",
+   "beneficial",
+   "secure",
+   "hazardous",
+   "safe"
+  ],
+  "correctIndex": 3,
+  "topicId": "vocab"
+ },
+ {
+  "id": 195,
+  "question": "According to the local authority, the most ---- factor in this crisis is the lack of proper technological system.",
+  "options": [
+   "obsolete",
+   "crucial",
+   "minor",
+   "redundant",
+   "insignificant"
+  ],
+  "correctIndex": 1,
+  "topicId": "vocab"
+ },
+ {
+  "id": 196,
+  "question": "The regulatory commission was forced to ---- its original plans for the renewable energy plan due to financial constraints.",
+  "options": [
+   "alter",
+   "enforce",
+   "protect",
+   "deny",
+   "maintain"
+  ],
+  "correctIndex": 0,
+  "topicId": "vocab"
+ },
+ {
+  "id": 197,
+  "question": "If the government had acted earlier, the collapse of the public transport system could have been ----.",
+  "options": [
+   "worsened",
+   "prevented",
+   "encouraged",
+   "accelerated",
+   "caused"
+  ],
+  "correctIndex": 1,
+  "topicId": "vocab"
+ },
+ {
+  "id": 198,
+  "question": "The bipartisan committee is currently investigating whether the infrastructure project was intentionally ----.",
+  "options": [
+   "manipulated",
+   "ignored",
+   "respected",
+   "protected",
+   "clarified"
+  ],
+  "correctIndex": 0,
+  "topicId": "vocab"
+ },
+ {
+  "id": 199,
+  "question": "There is a growing consensus among the independent commission that the wildlife conservation project must be completely ----.",
+  "options": [
+   "overhauled",
+   "praised",
+   "preserved",
+   "sustained",
+   "neglected"
+  ],
+  "correctIndex": 0,
+  "topicId": "vocab"
+ },
+ {
+  "id": 200,
+  "question": "The executive committee announced that the marketing strategy will be ---- to the public next month.",
+  "options": [
+   "restricted",
+   "hidden",
+   "concealed",
+   "unveiled",
+   "banned"
+  ],
+  "correctIndex": 3,
+  "topicId": "vocab"
+ }
+]

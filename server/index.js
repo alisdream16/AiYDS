@@ -173,6 +173,25 @@ app.post('/api/gen-json', auth, async (req, res) => {
   }
 });
 
+// ---- Gercek YDS tarzi soru bankasi (PDF'ten alinan 200 soru) ----
+let questionBank = [];
+try {
+  questionBank = JSON.parse(fs.readFileSync(path.join(__dirname, 'bank.json'), 'utf8'));
+  console.log(`Soru bankasi yuklendi: ${questionBank.length} soru`);
+} catch {
+  console.log('Soru bankasi bulunamadi, sadece uretilen sorular kullanilacak.');
+}
+
+// Bankadan kullanilmamis rastgele soru sec (topicId verilmezse karisik)
+app.post('/api/bank-next', auth, (req, res) => {
+  const { topicId, usedIds } = req.body || {};
+  const used = new Set(Array.isArray(usedIds) ? usedIds : []);
+  let pool = questionBank.filter(q => !used.has(q.id));
+  if (topicId) pool = pool.filter(q => q.topicId === topicId);
+  if (!pool.length) return res.json({ q: null });
+  res.json({ q: pool[Math.floor(Math.random() * pool.length)] });
+});
+
 // Ses -> yazi (mikrofon kaydini Gemini yaziya doker)
 app.post('/api/stt', auth, async (req, res) => {
   if (!GEMINI_KEY) return res.json({ error: 'Sunucuda GEMINI_API_KEY tanımlı değil.' });
